@@ -1,6 +1,7 @@
 package gen
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
@@ -16,5 +17,16 @@ func TestPulumiSchema(t *testing.T) {
 
 	oaSpec := openapi.GetOpenAPISpec(b)
 
-	PulumiSchema(oaSpec)
+	spec, _, _ := PulumiSchema(oaSpec)
+	var cs struct {
+		RootNamespace     string            `json:"rootNamespace"`
+		Namespaces        map[string]string `json:"namespaces"`
+		PackageReferences map[string]string `json:"packageReferences"`
+	}
+	if err := json.Unmarshal(spec.Language["csharp"], &cs); err != nil {
+		t.Fatal(err)
+	}
+	if cs.RootNamespace != "Pulumi" || cs.Namespaces[packageName] != "ScalewayInstances" || cs.PackageReferences["Pulumi"] != "3.*" {
+		t.Fatalf("unexpected .NET package metadata: %+v", cs)
+	}
 }
