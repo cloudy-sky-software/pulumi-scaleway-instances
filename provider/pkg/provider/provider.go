@@ -39,6 +39,9 @@ func makeProvider(host *provider.HostClient, name, version string, pulumiSchemaB
 
 	callback = p
 	rp, err := fwRest.MakeProvider(host, name, version, pulumiSchemaBytes, openapiDocBytes, metadataBytes, callback)
+	if err != nil {
+		return nil, err
+	}
 
 	handler = rp.(*fwRest.Provider)
 
@@ -58,6 +61,11 @@ func extractOutput(outputs interface{}) (map[string]interface{}, error) {
 
 func (p *scalewayInstancesProvider) GetAuthorizationHeader() string {
 	return p.apiKey
+}
+
+// GetGlobalPathParams leaves the zone on each resource rather than setting a provider-wide default.
+func (*scalewayInstancesProvider) GetGlobalPathParams(context.Context, *pulumirpc.ConfigureRequest) (map[string]string, error) {
+	return nil, nil
 }
 
 func (p *scalewayInstancesProvider) OnPreInvoke(_ context.Context, _ *pulumirpc.InvokeRequest, _ *http.Request) error {
