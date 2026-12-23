@@ -5,13 +5,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/getkin/kin-openapi/openapi3"
-
 	"github.com/pkg/errors"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/provider"
 
-	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/logging"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 
@@ -20,6 +17,11 @@ import (
 )
 
 type scalewayInstancesProvider struct {
+	// This embedded struct provides default implementation for callback methods.
+	// You are only required to implement the `GetAuthorizationHeader()` method.
+	// While not strictly required you might also want to implement `OnConfigure()`.
+	fwCallback.UnimplementedProviderCallback
+
 	name    string
 	version string
 
@@ -46,17 +48,6 @@ func makeProvider(host *provider.HostClient, name, version string, pulumiSchemaB
 	handler = rp.(*fwRest.Provider)
 
 	return rp, err
-}
-
-func extractOutput(outputs interface{}) (map[string]interface{}, error) {
-	// All create/read/update endpoints return the object under a top-level object.
-	// For example, if creating a `Server` resource, then the response
-	// is under a `server` property.
-	for _, v := range outputs.(map[string]interface{}) {
-		return v.(map[string]interface{}), nil
-	}
-
-	return nil, errors.New("outputs did not have a top-level object")
 }
 
 func (p *scalewayInstancesProvider) GetAuthorizationHeader() string {
@@ -102,42 +93,4 @@ func (p *scalewayInstancesProvider) OnConfigure(_ context.Context, req *pulumirp
 	return &pulumirpc.ConfigureResponse{
 		AcceptSecrets: true,
 	}, nil
-}
-
-// OnDiff checks what impacts a hypothetical update will have on the resource's properties.
-func (p *scalewayInstancesProvider) OnDiff(_ context.Context, _ *pulumirpc.DiffRequest, _ string, _ *resource.ObjectDiff, _ *openapi3.MediaType) (*pulumirpc.DiffResponse, error) {
-	return nil, nil
-}
-
-func (p *scalewayInstancesProvider) OnPreCreate(_ context.Context, _ *pulumirpc.CreateRequest, _ *http.Request) error {
-	return nil
-}
-
-// OnPostCreate allocates a new instance of the provided resource and returns its unique ID afterwards.
-func (p *scalewayInstancesProvider) OnPostCreate(_ context.Context, _ *pulumirpc.CreateRequest, outputs interface{}) (map[string]interface{}, error) {
-	return extractOutput(outputs)
-}
-
-func (p *scalewayInstancesProvider) OnPreRead(_ context.Context, _ *pulumirpc.ReadRequest, _ *http.Request) error {
-	return nil
-}
-
-func (p *scalewayInstancesProvider) OnPostRead(_ context.Context, _ *pulumirpc.ReadRequest, outputs interface{}) (map[string]interface{}, error) {
-	return extractOutput(outputs)
-}
-
-func (p *scalewayInstancesProvider) OnPreUpdate(_ context.Context, _ *pulumirpc.UpdateRequest, _ *http.Request) error {
-	return nil
-}
-
-func (p *scalewayInstancesProvider) OnPostUpdate(_ context.Context, _ *pulumirpc.UpdateRequest, _ http.Request, outputs interface{}) (map[string]interface{}, error) {
-	return extractOutput(outputs)
-}
-
-func (p *scalewayInstancesProvider) OnPreDelete(_ context.Context, _ *pulumirpc.DeleteRequest, _ *http.Request) error {
-	return nil
-}
-
-func (p *scalewayInstancesProvider) OnPostDelete(_ context.Context, _ *pulumirpc.DeleteRequest) error {
-	return nil
 }
