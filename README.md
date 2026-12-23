@@ -2,7 +2,7 @@
 
 [Scaleway Instances](https://www.scaleway.com/en/virtual-instances/). Build, deploy and scale applications on Europe's most complete cloud ecosystem.
 
-:warning: This provider uses Scaleway Instances `v2alpha1` APIs. Breaking changes are highly likely. No guarantees provided!
+:warning: This provider uses Scaleway Instance's `v2alpha1` APIs. Breaking changes are highly likely. No guarantees provided!
 
 > This provider was generated using [`pulschema`](https://github.com/cloudy-sky-software/pulschema) and [`pulumi-provider-framework`](https://github.com/cloudy-sky-software/pulumi-provider-framework).
 
