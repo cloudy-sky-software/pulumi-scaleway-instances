@@ -13,6 +13,7 @@ import (
 	"github.com/cloudy-sky-software/pulumi-provider-framework/state"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/plugin"
@@ -81,19 +82,35 @@ func TestDiff(t *testing.T) {
 
 	p := makeTestProvider(ctx, t)
 
-	outputs := make(map[string]interface{})
-	outputs["name"] = "Test"
-	oldsStruct, _ := plugin.MarshalProperties(state.GetResourceState(outputs, resource.NewPropertyMapFromMap(outputs)), state.DefaultMarshalOpts)
+	const zone = "fr-par-1"
+	outputs := map[string]interface{}{"name": "Test", "zone": zone}
+	inputs := resource.NewPropertyMapFromMap(outputs)
+	olds, err := plugin.MarshalProperties(state.GetResourceState(outputs, inputs), state.DefaultMarshalOpts)
+	require.NoError(t, err)
+	oldInputs, err := plugin.MarshalProperties(inputs, state.DefaultMarshalOpts)
+	require.NoError(t, err)
 
-	news := make(map[string]interface{})
-	news["name"] = "Test2"
-	newsStruct, _ := plugin.MarshalProperties(resource.NewPropertyMapFromMap(news), state.DefaultMarshalOpts)
+	// Diff compares OldInputs, not the checkpoint in Olds, with News.
+	req := &pulumirpc.DiffRequest{
+		Id:        "1cfcd1d3-82aa-46d5-b9cd-1682edf62f67",
+		Urn:       "urn:pulumi:some-stack::some-project::scaleway-instances:servers:Server::someResourceName",
+		Olds:      olds,
+		OldInputs: oldInputs,
+		News:      oldInputs,
+	}
+	resp, err := p.Diff(ctx, req)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, resp.Changes)
 
-	resp, err := p.Diff(ctx, &pulumirpc.DiffRequest{Id: "", Urn: "urn:pulumi:some-stack::some-project::scaleway-instances:servers:Server::someResourceName", Olds: oldsStruct, News: newsStruct})
-	assert.Nil(t, err)
+	news := map[string]interface{}{"name": "Test2", "zone": zone}
+	req.News, err = plugin.MarshalProperties(resource.NewPropertyMapFromMap(news), state.DefaultMarshalOpts)
+	require.NoError(t, err)
+	resp, err = p.Diff(ctx, req)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
 	assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, resp.Changes)
-	assert.NotEmpty(t, resp.Diffs)
-	assert.Len(t, resp.Diffs, 1)
+	assert.Equal(t, []string{"name"}, resp.Diffs)
 	assert.Empty(t, resp.Replaces)
 }
 
