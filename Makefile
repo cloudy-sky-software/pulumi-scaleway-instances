@@ -20,12 +20,20 @@ GOPATH			:= $(shell go env GOPATH)
 WORKING_DIR     := $(shell pwd)
 TESTPARALLELISM := 4
 
+STAGED_SPEC := openapi_next.yml
+EMBEDDED_SPEC := ${PROVIDER_PATH}/cmd/$(CODEGEN)/openapi.yml
+
 ensure::
 	cd provider && GO111MODULE=on go mod tidy
 	cd sdk && GO111MODULE=on go mod tidy
 
+.PHONY: fetch_api_spec sync_api_spec
 fetch_api_spec::
-	curl -fsSL https://docs.fly.io/api/machines/openapi.json -o spec.json
+	curl -fsSL https://www.scaleway.com/en/developers/api/instance/v2alpha1/schema.yml -o $(STAGED_SPEC)
+	npx --yes prettier $(STAGED_SPEC) --write
+
+sync_api_spec::
+	cmp -s $(STAGED_SPEC) $(EMBEDDED_SPEC) || cp $(STAGED_SPEC) $(EMBEDDED_SPEC)
 
 gen::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${CODEGEN} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" ${PROJECT}/${PROVIDER_PATH}/cmd/$(CODEGEN))
@@ -34,13 +42,6 @@ generate_schema::
 	echo "Generating Pulumi schema..."
 	$(WORKING_DIR)/bin/$(CODEGEN) -v=3 --logtostderr schema
 	echo "Finished generating schema."
-
-format_json_spec::
-	npx --yes prettier spec.json --write
-
-json2yaml::
-	yq -p=json -oy spec.json > provider/cmd/pulumi-gen-fly-machines/openapi.yml
-	npx --yes prettier provider/cmd/pulumi-gen-fly-machines/openapi.yml --write
 
 provider::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${PROVIDER} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" $(PROJECT)/${PROVIDER_PATH}/cmd/$(PROVIDER))
