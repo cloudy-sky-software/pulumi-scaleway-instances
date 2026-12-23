@@ -6867,11 +6867,7 @@
                     "description": "ID of the IPAM IP to attach.\nPrecisely one of ipam_ip_id, new_ip can be set."
                 },
                 "newIp": {
-                    "oneOf": [
-                        {
-                            "$ref": "#/types/scaleway-instances:servers:ScalewayInstanceV2alpha1CreateServerRequestBookIP"
-                        }
-                    ],
+                    "$ref": "#/types/scaleway-instances:servers:ScalewayInstanceV2alpha1CreateServerRequestBookIP",
                     "description": "Configuration for a new IP to book.\nPrecisely one of ipam_ip_id, new_ip can be set."
                 }
             },
@@ -6880,11 +6876,7 @@
         "scaleway-instances:servers:ScalewayInstanceV2alpha1CreateServerRequestServerVolume": {
             "properties": {
                 "newVolume": {
-                    "oneOf": [
-                        {
-                            "$ref": "#/types/scaleway-instances:servers:ScalewayInstanceV2alpha1CreateServerRequestCreateVolume"
-                        }
-                    ],
+                    "$ref": "#/types/scaleway-instances:servers:ScalewayInstanceV2alpha1CreateServerRequestCreateVolume",
                     "description": "Configuration for a new volume to create.\nPrecisely one of volume_id, new_volume can be set."
                 },
                 "volumeId": {
