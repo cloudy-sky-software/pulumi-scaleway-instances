@@ -26,7 +26,7 @@ func TestPulumiSchema(t *testing.T) {
 	if err := json.Unmarshal(spec.Language["csharp"], &cs); err != nil {
 		t.Fatal(err)
 	}
-	if cs.RootNamespace != "Pulumi" || cs.Namespaces[packageName] != "ScalewayInstances" || cs.PackageReferences["Pulumi"] != "3.*" {
+	if cs.RootNamespace != "CloudySkySoftware.Pulumi" || cs.Namespaces[packageName] != "ScalewayInstances" || cs.PackageReferences["Pulumi"] != "3.*" {
 		t.Fatalf("unexpected .NET package metadata: %+v", cs)
 	}
 }
