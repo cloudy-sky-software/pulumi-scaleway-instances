@@ -52,7 +52,7 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 			},
 		},
 
-		Provider: pschema.ResourceSpec{
+		Provider: &pschema.ResourceSpec{
 			ObjectTypeSpec: pschema.ObjectTypeSpec{
 				Description: "The provider type for the Scaleway Instances package.",
 				Type:        "object",
@@ -111,7 +111,7 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 	}
 
 	pkg.Language["csharp"] = rawMessage(dotnetgen.CSharpPackageInfo{
-		RootNamespace: "Pulumi",
+		RootNamespace: "CloudySkySoftware.Pulumi",
 		Namespaces:    csharpNamespaces,
 		PackageReferences: map[string]string{
 			"Pulumi": "3.*",

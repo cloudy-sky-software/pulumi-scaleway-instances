@@ -6,7 +6,7 @@ PACK             := scaleway-instances
 PACKDIR          := sdk
 PROJECT          := github.com/cloudy-sky-software/pulumi-scaleway-instances
 NODE_MODULE_NAME := @cloudyskysoftware/pulumi-scaleway-instances
-NUGET_PKG_NAME   := Pulumi.ScalewayInstances
+NUGET_PKG_NAME   := CloudySkySoftware.Pulumi.ScalewayInstances
 
 PROVIDER        := pulumi-resource-${PACK}
 CODEGEN         := pulumi-gen-${PACK}
@@ -24,6 +24,9 @@ ensure::
 	cd provider && GO111MODULE=on go mod tidy
 	cd sdk && GO111MODULE=on go mod tidy
 
+fetch_api_spec::
+	curl -fsSL https://docs.fly.io/api/machines/openapi.json -o spec.json
+
 gen::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${CODEGEN} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" ${PROJECT}/${PROVIDER_PATH}/cmd/$(CODEGEN))
 
@@ -31,6 +34,13 @@ generate_schema::
 	echo "Generating Pulumi schema..."
 	$(WORKING_DIR)/bin/$(CODEGEN) -v=3 --logtostderr schema
 	echo "Finished generating schema."
+
+format_json_spec::
+	npx --yes prettier spec.json --write
+
+json2yaml::
+	yq -p=json -oy spec.json > provider/cmd/pulumi-gen-fly-machines/openapi.yml
+	npx --yes prettier provider/cmd/pulumi-gen-fly-machines/openapi.yml --write
 
 provider::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${PROVIDER} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" $(PROJECT)/${PROVIDER_PATH}/cmd/$(PROVIDER))
@@ -72,6 +82,8 @@ python_sdk::
 	cp README.md ${PACKDIR}/python/
 	cd ${PACKDIR}/python/ && \
 		rm -rf ./bin/ ../python.bin/ && cp -R . ../python.bin && mv ../python.bin ./bin && \
+		sed -i.bak 's/0.0.0/$(PYPI_VERSION)/g' bin/pyproject.toml && \
+		rm ./bin/pyproject.toml.bak && \
 		python3 -m venv venv && \
 		./venv/bin/python -m pip install build && \
 		cd ./bin && \
@@ -85,7 +97,7 @@ only_build:: build
 
 lint::
 	for DIR in "provider" "sdk" ; do \
-		(cd "$$DIR" && golangci-lint run -c ../.golangci.yml --timeout 10m) || exit 1; \
+		pushd $$DIR && golangci-lint run -c ../.golangci.yml --timeout 10m && popd ; \
 	done
 
 
