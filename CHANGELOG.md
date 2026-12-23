@@ -1,3 +1,7 @@
+## 0.2.0
+
+:warning: Breaking change! Switched to `v2alpha1` Instance API spec.
+
 ## 0.1.3, 0.1.4
 
 Fix execution error for list-style invokes.
