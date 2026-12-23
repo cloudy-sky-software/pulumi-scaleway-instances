@@ -82,8 +82,11 @@ func TestDiff(t *testing.T) {
 
 	p := makeTestProvider(ctx, t)
 
-	const zone = "fr-par-1"
-	outputs := map[string]interface{}{"name": "Test", "zone": zone}
+	const (
+		nameKey = "name"
+		zone    = "fr-par-1"
+	)
+	outputs := map[string]interface{}{nameKey: "Test", "zone": zone}
 	inputs := resource.NewPropertyMapFromMap(outputs)
 	olds, err := plugin.MarshalProperties(state.GetResourceState(outputs, inputs), state.DefaultMarshalOpts)
 	require.NoError(t, err)
@@ -103,14 +106,14 @@ func TestDiff(t *testing.T) {
 	require.NotNil(t, resp)
 	assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, resp.Changes)
 
-	news := map[string]interface{}{"name": "Test2", "zone": zone}
+	news := map[string]interface{}{nameKey: "Test2", "zone": zone}
 	req.News, err = plugin.MarshalProperties(resource.NewPropertyMapFromMap(news), state.DefaultMarshalOpts)
 	require.NoError(t, err)
 	resp, err = p.Diff(ctx, req)
 	require.NoError(t, err)
 	require.NotNil(t, resp)
 	assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, resp.Changes)
-	assert.Equal(t, []string{"name"}, resp.Diffs)
+	assert.Equal(t, []string{nameKey}, resp.Diffs)
 	assert.Empty(t, resp.Replaces)
 }
 
