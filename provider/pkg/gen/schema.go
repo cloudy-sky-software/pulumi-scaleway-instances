@@ -96,11 +96,12 @@ func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.Provi
 	}
 
 	openAPICtx := &openapigen.OpenAPIContext{
-		Doc:                       *openapiDoc,
-		Pkg:                       &pkg,
-		ExcludedPaths:             []string{},
-		UseParentResourceAsModule: true,
-		AllowedPluralResources:    []string{"PlacementGroupServers"},
+		Doc:                                   *openapiDoc,
+		Pkg:                                   &pkg,
+		ExcludedPaths:                         []string{},
+		UseParentResourceAsModule:             true,
+		AllowedPluralResources:                []string{"PlacementGroupServers"},
+		ProcessMutationOnlyResourcesAsInvokes: new(true),
 	}
 
 	providerMetadata, updatedOpenAPIDoc, err := openAPICtx.GatherResourcesFromAPI(csharpNamespaces)
