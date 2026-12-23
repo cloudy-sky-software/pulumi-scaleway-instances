@@ -8,6 +8,10 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3"
 
+	dotnetgen "github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3/codegen"
+	gogen "github.com/pulumi/pulumi/pkg/v3/codegen/go"
+	nodejsgen "github.com/pulumi/pulumi/pkg/v3/codegen/nodejs"
+	pythongen "github.com/pulumi/pulumi/pkg/v3/codegen/python"
 	pschema "github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
@@ -17,10 +21,13 @@ import (
 	"github.com/cloudy-sky-software/pulumi-scaleway-instances/provider/pkg/gen/examples"
 )
 
-const packageName = "scaleway-instances"
+const (
+	languageCSharp = "csharp"
+	packageName    = "scaleway-instances"
+)
 
-// PulumiSchema will generate a Pulumi schema for the given k8s schema.
-func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.ProviderMetadata, openapi3.T) {
+// PulumiSchema generates the Scaleway Instances schema from the embedded OpenAPI document.
+func PulumiSchema(openapiDoc *openapi3.T) (pschema.PackageSpec, openapigen.ProviderMetadata, openapi3.T) {
 	pkg := pschema.PackageSpec{
 		Name:        packageName,
 		Description: "A Pulumi package for creating and managing Scaleway Instances resources.",
@@ -42,7 +49,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 					Description: "The API key",
 					TypeSpec:    pschema.TypeSpec{Type: "string"},
 					Language: map[string]pschema.RawMessage{
-						"csharp": rawMessage(map[string]interface{}{
+						languageCSharp: rawMessage(map[string]interface{}{
 							"name": "ApiKey",
 						}),
 					},
@@ -51,7 +58,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 			},
 		},
 
-		Provider: pschema.ResourceSpec{
+		Provider: &pschema.ResourceSpec{
 			ObjectTypeSpec: pschema.ObjectTypeSpec{
 				Description: "The provider type for the Scaleway Instances package.",
 				Type:        "object",
@@ -66,7 +73,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 					Description: "The Scaleway Instances API key.",
 					TypeSpec:    pschema.TypeSpec{Type: "string"},
 					Language: map[string]pschema.RawMessage{
-						"csharp": rawMessage(map[string]interface{}{
+						languageCSharp: rawMessage(map[string]interface{}{
 							"name": "ApiKey",
 						}),
 					},
@@ -89,11 +96,12 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 	}
 
 	openAPICtx := &openapigen.OpenAPIContext{
-		Doc:                       openapiDoc,
-		Pkg:                       &pkg,
-		ExcludedPaths:             []string{},
-		UseParentResourceAsModule: true,
-		AllowedPluralResources:    []string{"PlacementGroupServers"},
+		Doc:                                   *openapiDoc,
+		Pkg:                                   &pkg,
+		ExcludedPaths:                         []string{},
+		UseParentResourceAsModule:             true,
+		AllowedPluralResources:                []string{"PlacementGroupServers"},
+		ProcessMutationOnlyResourcesAsInvokes: new(true),
 	}
 
 	providerMetadata, updatedOpenAPIDoc, err := openAPICtx.GatherResourcesFromAPI(csharpNamespaces)
@@ -109,35 +117,33 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 		}
 	}
 
-	pkg.Language["csharp"] = rawMessage(map[string]interface{}{
-		"rootNamespace": "Pulumi",
-		"packageReferences": map[string]string{
+	pkg.Language["csharp"] = rawMessage(dotnetgen.CSharpPackageInfo{
+		Namespaces: csharpNamespaces,
+		PackageReferences: map[string]string{
 			"Pulumi": "3.*",
 		},
-		"namespaces": csharpNamespaces,
-		// TODO: What does this enable?
-		// "dictionaryConstructors": true,
+		RootNamespace: "CloudySkySoftware.Pulumi",
 	})
 
-	pkg.Language["go"] = rawMessage(map[string]interface{}{
-		"importBasePath": "github.com/cloudy-sky-software/pulumi-scaleway-instances/sdk/go/sclwyinst",
+	pkg.Language["go"] = rawMessage(gogen.GoPackageInfo{
+		ImportBasePath: "github.com/cloudy-sky-software/pulumi-scaleway-instances/sdk/go/instances",
 	})
-	pkg.Language["nodejs"] = rawMessage(map[string]interface{}{
-		"packageName": "@cloudyskysoftware/pulumi-scaleway-instances",
-		"moduleToPackage": map[string]string{
+	pkg.Language["nodejs"] = rawMessage(nodejsgen.NodePackageInfo{
+		PackageName: "@cloudyskysoftware/pulumi-scaleway-instances",
+		ModuleToPackage: map[string]string{
 			// Snapshot export module conflicts with Node's reserved keyword,
 			// so an override is necessary.
 			"export": "snapshot_export",
 		},
 	})
-	pkg.Language["python"] = rawMessage(map[string]interface{}{
-		"packageName": "pulumi_scaleway_instances",
-		"requires": map[string]string{
+	pkg.Language["python"] = rawMessage(pythongen.PackageInfo{
+		PackageName: "pulumi_scaleway_instances",
+		Requires: map[string]string{
 			"pulumi": ">=3.0.0,<4.0.0",
 		},
-		"pyproject": map[string]bool{
-			"enabled": true,
-		},
+		PyProject: struct {
+			Enabled bool `json:"enabled,omitempty"`
+		}{Enabled: true},
 	})
 
 	metadata := openapigen.ProviderMetadata{

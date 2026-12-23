@@ -6,7 +6,7 @@ PACK             := scaleway-instances
 PACKDIR          := sdk
 PROJECT          := github.com/cloudy-sky-software/pulumi-scaleway-instances
 NODE_MODULE_NAME := @cloudyskysoftware/pulumi-scaleway-instances
-NUGET_PKG_NAME   := Pulumi.ScalewayInstances
+NUGET_PKG_NAME   := CloudySkySoftware.Pulumi.ScalewayInstances
 
 PROVIDER        := pulumi-resource-${PACK}
 CODEGEN         := pulumi-gen-${PACK}
@@ -20,16 +20,27 @@ GOPATH			:= $(shell go env GOPATH)
 WORKING_DIR     := $(shell pwd)
 TESTPARALLELISM := 4
 
+STAGED_SPEC := openapi_next.yml
+EMBEDDED_SPEC := ${PROVIDER_PATH}/cmd/$(CODEGEN)/openapi.yml
+
 ensure::
 	cd provider && GO111MODULE=on go mod tidy
 	cd sdk && GO111MODULE=on go mod tidy
+
+.PHONY: fetch_api_spec sync_api_spec
+fetch_api_spec::
+	curl -fsSL https://www.scaleway.com/en/developers/api/instance/v2alpha1/schema.yml -o $(STAGED_SPEC)
+	npx --yes prettier $(STAGED_SPEC) --write
+
+sync_api_spec::
+	cmp -s $(STAGED_SPEC) $(EMBEDDED_SPEC) || cp $(STAGED_SPEC) $(EMBEDDED_SPEC)
 
 gen::
 	(cd provider && go build -o $(WORKING_DIR)/bin/${CODEGEN} -ldflags "-X ${PROJECT}/${VERSION_PATH}=${VERSION}" ${PROJECT}/${PROVIDER_PATH}/cmd/$(CODEGEN))
 
 generate_schema::
 	echo "Generating Pulumi schema..."
-	$(WORKING_DIR)/bin/$(CODEGEN) -v=3 --logtostderr schema $(SCHEMA_FILE) $(CURDIR)
+	$(WORKING_DIR)/bin/$(CODEGEN) -v=3 --logtostderr schema
 	echo "Finished generating schema."
 
 provider::
@@ -44,35 +55,36 @@ test_provider::
 dotnet_sdk:: DOTNET_VERSION := $(shell pulumictl get version --language dotnet)
 dotnet_sdk::
 	rm -rf sdk/dotnet
-	$(WORKING_DIR)/bin/$(CODEGEN) -version=${DOTNET_VERSION} dotnet $(SCHEMA_FILE) $(CURDIR)
+	pulumi package gen-sdk --language dotnet --version "${DOTNET_VERSION}" $(SCHEMA_FILE)
 	cd ${PACKDIR}/dotnet/&& \
 		echo "${DOTNET_VERSION}" >version.txt && \
 		dotnet build /p:Version=${DOTNET_VERSION}
 
 go_sdk::
 	rm -rf sdk/go
-	$(WORKING_DIR)/bin/$(CODEGEN) -version=${VERSION} go $(SCHEMA_FILE) $(CURDIR)
+	pulumi package gen-sdk --language go --version "${VERSION}" $(SCHEMA_FILE)
 
-nodejs_sdk:: VERSION := $(shell pulumictl get version --language javascript)
+nodejs_sdk:: NODEJS_VERSION := $(shell pulumictl convert-version --language generic --version "$(VERSION)")
 nodejs_sdk::
 	rm -rf sdk/nodejs
-	$(WORKING_DIR)/bin/$(CODEGEN) -version=${VERSION} nodejs $(SCHEMA_FILE) $(CURDIR)
+	pulumi package gen-sdk --language nodejs --version "${NODEJS_VERSION}" $(SCHEMA_FILE)
 	cd ${PACKDIR}/nodejs/ && \
 		yarn install && \
-		yarn run tsc && \
+		yarn run build && \
 		cp ../../README.md ../../LICENSE package.json yarn.lock bin/ && \
-		sed -i.bak 's/$${VERSION}/$(VERSION)/g' bin/package.json
+		sed -i.bak 's/$${VERSION}/v$(NODEJS_VERSION)/g' bin/package.json && \
+		rm ./bin/package.json.bak
 
-python_sdk:: PYPI_VERSION := $(shell pulumictl get version --language python)
+python_sdk:: PYPI_VERSION := $(shell pulumictl convert-version --language generic --version "$(VERSION)")
 python_sdk::
 	rm -rf sdk/python
-	$(WORKING_DIR)/bin/$(CODEGEN) -version=${VERSION} python $(SCHEMA_FILE) $(CURDIR)
+	pulumi package gen-sdk --language python --version "${PYPI_VERSION}" $(SCHEMA_FILE)
 
 	cp README.md ${PACKDIR}/python/
 	cd ${PACKDIR}/python/ && \
 		rm -rf ./bin/ ../python.bin/ && cp -R . ../python.bin && mv ../python.bin ./bin && \
-		sed -i.bak -e 's/^  version = .*/  version = "$(PYPI_VERSION)"/g' ./bin/pyproject.toml && \
-        rm ./bin/pyproject.toml.bak && \
+		sed -i.bak 's/0.0.0/$(PYPI_VERSION)/g' bin/pyproject.toml && \
+		rm ./bin/pyproject.toml.bak && \
 		python3 -m venv venv && \
 		./venv/bin/python -m pip install build && \
 		cd ./bin && \

@@ -13,6 +13,7 @@ import (
 	"github.com/cloudy-sky-software/pulumi-provider-framework/state"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/plugin"
@@ -20,19 +21,18 @@ import (
 )
 
 const testCreateJSONPayload = `{
-	"name":"scw-reverent-chatterjee",
-	"dynamic_ip_required":false,
-	"commercial_type":"PLAY2-PICO",
-	"boot_type":"local",
-	"enable_ipv6":true,
-	"image":"1cfcd1d3-82aa-46d5-b9cd-1682edf62f67",
-	"volumes": {
-		"0": {
-			"size":10000000000,
-			"volume_type":"b_ssd"
+	"name": "scw-reverent-chatterjee",
+	"serverType": "GP1-S",
+	"projectId": "65978379-535c-45a1-87be-92e4e3926db5",
+	"volumes": [
+		{
+			"volumeType": "l_ssd",
+			"newVolume": {
+				"name": "boot",
+				"imageLabel": "ubuntu_noble"
+			}
 		}
-	},
-	"project":"65978379-535c-45a1-87be-92e4e3926db5",
+	],
 	"zone": "fr-par-1"
 }
 `
@@ -81,19 +81,38 @@ func TestDiff(t *testing.T) {
 
 	p := makeTestProvider(ctx, t)
 
-	outputs := make(map[string]interface{})
-	outputs["name"] = "Test"
-	oldsStruct, _ := plugin.MarshalProperties(state.GetResourceState(outputs, resource.NewPropertyMapFromMap(outputs)), state.DefaultMarshalOpts)
+	const (
+		nameKey = "name"
+		zone    = "fr-par-1"
+	)
+	outputs := map[string]interface{}{nameKey: "Test", "zone": zone}
+	inputs := resource.NewPropertyMapFromMap(outputs)
+	olds, err := plugin.MarshalProperties(state.GetResourceState(outputs, inputs), state.DefaultMarshalOpts)
+	require.NoError(t, err)
+	oldInputs, err := plugin.MarshalProperties(inputs, state.DefaultMarshalOpts)
+	require.NoError(t, err)
 
-	news := make(map[string]interface{})
-	news["name"] = "Test2"
-	newsStruct, _ := plugin.MarshalProperties(resource.NewPropertyMapFromMap(news), state.DefaultMarshalOpts)
+	// Diff compares OldInputs, not the checkpoint in Olds, with News.
+	req := &pulumirpc.DiffRequest{
+		Id:        "1cfcd1d3-82aa-46d5-b9cd-1682edf62f67",
+		Urn:       "urn:pulumi:some-stack::some-project::scaleway-instances:servers:Server::someResourceName",
+		Olds:      olds,
+		OldInputs: oldInputs,
+		News:      oldInputs,
+	}
+	resp, err := p.Diff(ctx, req)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
+	assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, resp.Changes)
 
-	resp, err := p.Diff(ctx, &pulumirpc.DiffRequest{Id: "", Urn: "urn:pulumi:some-stack::some-project::scaleway-instances:servers:Server::someResourceName", Olds: oldsStruct, News: newsStruct})
-	assert.Nil(t, err)
+	news := map[string]interface{}{nameKey: "Test2", "zone": zone}
+	req.News, err = plugin.MarshalProperties(resource.NewPropertyMapFromMap(news), state.DefaultMarshalOpts)
+	require.NoError(t, err)
+	resp, err = p.Diff(ctx, req)
+	require.NoError(t, err)
+	require.NotNil(t, resp)
 	assert.Equal(t, pulumirpc.DiffResponse_DIFF_SOME, resp.Changes)
-	assert.NotEmpty(t, resp.Diffs)
-	assert.Len(t, resp.Diffs, 1)
+	assert.Equal(t, []string{nameKey}, resp.Diffs)
 	assert.Empty(t, resp.Replaces)
 }
 
@@ -107,14 +126,14 @@ func TestCreate(t *testing.T) {
 
 	p := makeTestProvider(ctx, t)
 
-	inputProperties, _ := plugin.MarshalProperties(resource.NewPropertyMapFromMap(inputs), state.DefaultMarshalOpts)
+	inputProperties, err := plugin.MarshalProperties(resource.NewPropertyMapFromMap(inputs), state.DefaultMarshalOpts)
+	require.NoError(t, err)
 
-	_, err := p.Create(ctx, &pulumirpc.CreateRequest{
+	_, err = p.Create(ctx, &pulumirpc.CreateRequest{
 		Urn:        "urn:pulumi:dev::scaleway-instances-ts::scaleway-instances:servers:Server::testServer",
 		Properties: inputProperties,
 	})
 
-	assert.NotNil(t, err)
-	// For now just assume that if we got to the point of making the request, we are good to go.
-	assert.Contains(t, err.Error(), "connect: connection refused")
+	// The request must pass schema validation and reach the local transport.
+	require.ErrorContains(t, err, "connect: connection refused")
 }
