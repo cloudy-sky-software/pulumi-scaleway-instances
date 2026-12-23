@@ -3,7 +3,7 @@ module github.com/cloudy-sky-software/pulumi-scaleway-instances/provider
 go 1.27
 
 require (
-	github.com/cloudy-sky-software/pulschema v0.0.0-20261222174325-8888392c57e6
+	github.com/cloudy-sky-software/pulschema v0.0.0-20261223021148-4109877dd502
 	github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/pkg/errors v0.9.1
