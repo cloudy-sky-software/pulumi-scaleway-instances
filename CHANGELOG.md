@@ -1,3 +1,7 @@
+## 0.2.1
+
+Remove provider customizations to transform outputs.
+
 ## 0.2.0
 
 :warning: Breaking change! Switched to `v2alpha1` Instance API spec.
