@@ -22,6 +22,7 @@ __all__ = ['TemplateArgs', 'Template']
 @pulumi.input_type
 class TemplateArgs:
     def __init__(__self__, *,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -40,6 +41,7 @@ class TemplateArgs:
         """
         The set of arguments for constructing a Template resource.
 
+        :param pulumi.Input['CdromOption'] cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: List of filesystem IDs to associate with the template.
         :param pulumi.Input[_builtins.str] name: Name of the template.
         :param pulumi.Input[_builtins.str] placement_group_id: Placement group ID for the template.
@@ -56,6 +58,10 @@ class TemplateArgs:
         :param pulumi.Input[_builtins.str] windows_rdp_ssh_key_id: IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
         :param pulumi.Input[_builtins.str] zone: The zone you want to target
         """
+        if cdrom_option is None:
+            cdrom_option = 'unknown_cdrom_option'
+        if cdrom_option is not None:
+            pulumi.set(__self__, "cdrom_option", cdrom_option)
         if filesystem_ids is not None:
             pulumi.set(__self__, "filesystem_ids", filesystem_ids)
         if name is not None:
@@ -86,6 +92,18 @@ class TemplateArgs:
             pulumi.set(__self__, "windows_rdp_ssh_key_id", windows_rdp_ssh_key_id)
         if zone is not None:
             pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> pulumi.Input[Optional['CdromOption']]:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        """
+        return pulumi.get(self, "cdrom_option")
+
+    @cdrom_option.setter
+    def cdrom_option(self, value: pulumi.Input[Optional['CdromOption']]):
+        pulumi.set(self, "cdrom_option", value)
 
     @_builtins.property
     @pulumi.getter(name="filesystemIds")
@@ -274,6 +292,7 @@ class Template(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -295,6 +314,7 @@ class Template(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input['CdromOption'] cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filesystem_ids: List of filesystem IDs to associate with the template.
         :param pulumi.Input[_builtins.str] name: Name of the template.
         :param pulumi.Input[_builtins.str] placement_group_id: Placement group ID for the template.
@@ -335,6 +355,7 @@ class Template(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  filesystem_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -359,6 +380,9 @@ class Template(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = TemplateArgs.__new__(TemplateArgs)
 
+            if cdrom_option is None:
+                cdrom_option = 'unknown_cdrom_option'
+            __props__.__dict__["cdrom_option"] = cdrom_option
             __props__.__dict__["filesystem_ids"] = filesystem_ids
             __props__.__dict__["name"] = name
             __props__.__dict__["placement_group_id"] = placement_group_id
@@ -399,6 +423,7 @@ class Template(pulumi.CustomResource):
 
         __props__ = TemplateArgs.__new__(TemplateArgs)
 
+        __props__.__dict__["cdrom_option"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["filesystem_ids"] = None
         __props__.__dict__["name"] = None
@@ -424,6 +449,14 @@ class Template(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'scaleway-instances:templates:Template', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> pulumi.Output[Optional['CdromOption']]:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        """
+        return pulumi.get(self, "cdrom_option")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

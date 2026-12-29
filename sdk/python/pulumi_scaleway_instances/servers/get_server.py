@@ -26,13 +26,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetServerResult:
-    def __init__(__self__, architecture=None, boot_volume_id=None, created_at=None, dedicated_pool_id=None, filesystems=None, id=None, maintenance_info=None, name=None, placement_group_id=None, private_network_interfaces=None, project_id=None, public_network_interface=None, rescue_mode=None, runtime_info=None, server_type=None, srn=None, status=None, status_detail=None, tags=None, updated_at=None, volumes=None, windows_rdp_password=None, zone=None):
+    def __init__(__self__, architecture=None, boot_volume_id=None, cdrom_option=None, created_at=None, dedicated_pool_id=None, filesystems=None, id=None, maintenance_info=None, name=None, placement_group_id=None, private_network_interfaces=None, project_id=None, public_network_interface=None, rescue_mode=None, runtime_info=None, server_type=None, srn=None, status=None, status_detail=None, tags=None, updated_at=None, volumes=None, windows_rdp_password=None, zone=None):
         if architecture and not isinstance(architecture, str):
             raise TypeError("Expected argument 'architecture' to be a str")
         pulumi.set(__self__, "architecture", architecture)
         if boot_volume_id and not isinstance(boot_volume_id, str):
             raise TypeError("Expected argument 'boot_volume_id' to be a str")
         pulumi.set(__self__, "boot_volume_id", boot_volume_id)
+        if cdrom_option and not isinstance(cdrom_option, str):
+            raise TypeError("Expected argument 'cdrom_option' to be a str")
+        pulumi.set(__self__, "cdrom_option", cdrom_option)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -112,6 +115,14 @@ class GetServerResult:
         ID of the boot volume.
         """
         return pulumi.get(self, "boot_volume_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> Optional['ScalewayInstanceV2alpha1ServerCdromOption']:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+        """
+        return pulumi.get(self, "cdrom_option")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -290,6 +301,7 @@ class AwaitableGetServerResult(GetServerResult):
         return GetServerResult(
             architecture=self.architecture,
             boot_volume_id=self.boot_volume_id,
+            cdrom_option=self.cdrom_option,
             created_at=self.created_at,
             dedicated_pool_id=self.dedicated_pool_id,
             filesystems=self.filesystems,
@@ -334,6 +346,7 @@ def get_server(query_params: Optional[Union['GetServerQueryParams', 'GetServerQu
     return AwaitableGetServerResult(
         architecture=pulumi.get(__ret__, 'architecture'),
         boot_volume_id=pulumi.get(__ret__, 'boot_volume_id'),
+        cdrom_option=pulumi.get(__ret__, 'cdrom_option'),
         created_at=pulumi.get(__ret__, 'created_at'),
         dedicated_pool_id=pulumi.get(__ret__, 'dedicated_pool_id'),
         filesystems=pulumi.get(__ret__, 'filesystems'),
@@ -375,6 +388,7 @@ def get_server_output(query_params: pulumi.Input[Optional[Union['GetServerQueryP
     return __ret__.apply(lambda __response__: GetServerResult(
         architecture=pulumi.get(__response__, 'architecture'),
         boot_volume_id=pulumi.get(__response__, 'boot_volume_id'),
+        cdrom_option=pulumi.get(__response__, 'cdrom_option'),
         created_at=pulumi.get(__response__, 'created_at'),
         dedicated_pool_id=pulumi.get(__response__, 'dedicated_pool_id'),
         filesystems=pulumi.get(__response__, 'filesystems'),

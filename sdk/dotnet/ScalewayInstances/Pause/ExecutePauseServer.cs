@@ -88,6 +88,10 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Pause
         /// </summary>
         public readonly string? BootVolumeId;
         /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.ScalewayInstances.Pause.CdromOption? CdromOption;
+        /// <summary>
         /// Creation timestamp of the server. (RFC 3339 format)
         /// </summary>
         public readonly string? CreatedAt;
@@ -178,6 +182,8 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Pause
 
             string? bootVolumeId,
 
+            CloudySkySoftware.Pulumi.ScalewayInstances.Pause.CdromOption? cdromOption,
+
             string? createdAt,
 
             string? dedicatedPoolId,
@@ -222,6 +228,7 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Pause
         {
             Architecture = architecture;
             BootVolumeId = bootVolumeId;
+            CdromOption = cdromOption;
             CreatedAt = createdAt;
             DedicatedPoolId = dedicatedPoolId;
             Filesystems = filesystems;

@@ -39,6 +39,39 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Servers
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    /// </summary>
+    [EnumType]
+    public readonly struct CdromOption : IEquatable<CdromOption>
+    {
+        private readonly string _value;
+
+        private CdromOption(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static CdromOption UnknownCdromOption { get; } = new CdromOption("unknown_cdrom_option");
+        public static CdromOption Default { get; } = new CdromOption("default");
+        public static CdromOption Enabled { get; } = new CdromOption("enabled");
+        public static CdromOption Disabled { get; } = new CdromOption("disabled");
+
+        public static bool operator ==(CdromOption left, CdromOption right) => left.Equals(right);
+        public static bool operator !=(CdromOption left, CdromOption right) => !left.Equals(right);
+
+        public static explicit operator string(CdromOption value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is CdromOption other && Equals(other);
+        public bool Equals(CdromOption other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct ListServersQueryParamsOrderBy : IEquatable<ListServersQueryParamsOrderBy>
     {
@@ -159,6 +192,39 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Servers
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ScalewayInstanceV2alpha1ServerArchitecture other && Equals(other);
         public bool Equals(ScalewayInstanceV2alpha1ServerArchitecture other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    /// </summary>
+    [EnumType]
+    public readonly struct ScalewayInstanceV2alpha1ServerCdromOption : IEquatable<ScalewayInstanceV2alpha1ServerCdromOption>
+    {
+        private readonly string _value;
+
+        private ScalewayInstanceV2alpha1ServerCdromOption(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ScalewayInstanceV2alpha1ServerCdromOption UnknownCdromOption { get; } = new ScalewayInstanceV2alpha1ServerCdromOption("unknown_cdrom_option");
+        public static ScalewayInstanceV2alpha1ServerCdromOption Default { get; } = new ScalewayInstanceV2alpha1ServerCdromOption("default");
+        public static ScalewayInstanceV2alpha1ServerCdromOption Enabled { get; } = new ScalewayInstanceV2alpha1ServerCdromOption("enabled");
+        public static ScalewayInstanceV2alpha1ServerCdromOption Disabled { get; } = new ScalewayInstanceV2alpha1ServerCdromOption("disabled");
+
+        public static bool operator ==(ScalewayInstanceV2alpha1ServerCdromOption left, ScalewayInstanceV2alpha1ServerCdromOption right) => left.Equals(right);
+        public static bool operator !=(ScalewayInstanceV2alpha1ServerCdromOption left, ScalewayInstanceV2alpha1ServerCdromOption right) => !left.Equals(right);
+
+        public static explicit operator string(ScalewayInstanceV2alpha1ServerCdromOption value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ScalewayInstanceV2alpha1ServerCdromOption other && Equals(other);
+        public bool Equals(ScalewayInstanceV2alpha1ServerCdromOption other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

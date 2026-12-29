@@ -35,6 +35,8 @@ type LookupServerResult struct {
 	Architecture *ScalewayInstanceV2alpha1ServerArchitecture `pulumi:"architecture"`
 	// ID of the boot volume.
 	BootVolumeId *string `pulumi:"bootVolumeId"`
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+	CdromOption *ScalewayInstanceV2alpha1ServerCdromOption `pulumi:"cdromOption"`
 	// Creation timestamp of the server. (RFC 3339 format)
 	CreatedAt *string `pulumi:"createdAt"`
 	// ID of the Dedicated Pool the server belongs to.
@@ -89,6 +91,10 @@ func (val *LookupServerResult) Defaults() *LookupServerResult {
 		architecture_ := ScalewayInstanceV2alpha1ServerArchitecture("unknown_architecture")
 		tmp.Architecture = &architecture_
 	}
+	if tmp.CdromOption == nil {
+		cdromOption_ := ScalewayInstanceV2alpha1ServerCdromOption("unknown_cdrom_option")
+		tmp.CdromOption = &cdromOption_
+	}
 	tmp.PublicNetworkInterface = tmp.PublicNetworkInterface.Defaults()
 
 	if tmp.Status == nil {
@@ -137,6 +143,11 @@ func (o LookupServerResultOutput) Architecture() ScalewayInstanceV2alpha1ServerA
 // ID of the boot volume.
 func (o LookupServerResultOutput) BootVolumeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupServerResult) *string { return v.BootVolumeId }).(pulumi.StringPtrOutput)
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+func (o LookupServerResultOutput) CdromOption() ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput {
+	return o.ApplyT(func(v LookupServerResult) *ScalewayInstanceV2alpha1ServerCdromOption { return v.CdromOption }).(ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput)
 }
 
 // Creation timestamp of the server. (RFC 3339 format)

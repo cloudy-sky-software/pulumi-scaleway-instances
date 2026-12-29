@@ -39,6 +39,39 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.AttachFilesystem
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    /// </summary>
+    [EnumType]
+    public readonly struct CdromOption : IEquatable<CdromOption>
+    {
+        private readonly string _value;
+
+        private CdromOption(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static CdromOption UnknownCdromOption { get; } = new CdromOption("unknown_cdrom_option");
+        public static CdromOption Default { get; } = new CdromOption("default");
+        public static CdromOption Enabled { get; } = new CdromOption("enabled");
+        public static CdromOption Disabled { get; } = new CdromOption("disabled");
+
+        public static bool operator ==(CdromOption left, CdromOption right) => left.Equals(right);
+        public static bool operator !=(CdromOption left, CdromOption right) => !left.Equals(right);
+
+        public static explicit operator string(CdromOption value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is CdromOption other && Equals(other);
+        public bool Equals(CdromOption other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct ScalewayInstanceV2alpha1ServerFilesystemStatus : IEquatable<ScalewayInstanceV2alpha1ServerFilesystemStatus>
     {

@@ -102,6 +102,176 @@ func (o ArchitecturePtrOutput) ToStringPtrOutputWithContext(ctx context.Context)
 	}).(pulumi.StringPtrOutput)
 }
 
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+type CdromOption string
+
+const (
+	CdromOptionUnknownCdromOption = CdromOption("unknown_cdrom_option")
+	CdromOptionDefault            = CdromOption("default")
+	CdromOptionEnabled            = CdromOption("enabled")
+	CdromOptionDisabled           = CdromOption("disabled")
+)
+
+func (CdromOption) ElementType() reflect.Type {
+	return reflect.TypeOf((*CdromOption)(nil)).Elem()
+}
+
+func (e CdromOption) ToCdromOptionOutput() CdromOptionOutput {
+	return pulumi.ToOutput(e).(CdromOptionOutput)
+}
+
+func (e CdromOption) ToCdromOptionOutputWithContext(ctx context.Context) CdromOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(CdromOptionOutput)
+}
+
+func (e CdromOption) ToCdromOptionPtrOutput() CdromOptionPtrOutput {
+	return e.ToCdromOptionPtrOutputWithContext(context.Background())
+}
+
+func (e CdromOption) ToCdromOptionPtrOutputWithContext(ctx context.Context) CdromOptionPtrOutput {
+	return CdromOption(e).ToCdromOptionOutputWithContext(ctx).ToCdromOptionPtrOutputWithContext(ctx)
+}
+
+func (e CdromOption) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CdromOption) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e CdromOption) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e CdromOption) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type CdromOptionOutput struct{ *pulumi.OutputState }
+
+func (CdromOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CdromOption)(nil)).Elem()
+}
+
+func (o CdromOptionOutput) ToCdromOptionOutput() CdromOptionOutput {
+	return o
+}
+
+func (o CdromOptionOutput) ToCdromOptionOutputWithContext(ctx context.Context) CdromOptionOutput {
+	return o
+}
+
+func (o CdromOptionOutput) ToCdromOptionPtrOutput() CdromOptionPtrOutput {
+	return o.ToCdromOptionPtrOutputWithContext(context.Background())
+}
+
+func (o CdromOptionOutput) ToCdromOptionPtrOutputWithContext(ctx context.Context) CdromOptionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CdromOption) *CdromOption {
+		return &v
+	}).(CdromOptionPtrOutput)
+}
+
+func (o CdromOptionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o CdromOptionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CdromOption) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o CdromOptionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CdromOptionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e CdromOption) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type CdromOptionPtrOutput struct{ *pulumi.OutputState }
+
+func (CdromOptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CdromOption)(nil)).Elem()
+}
+
+func (o CdromOptionPtrOutput) ToCdromOptionPtrOutput() CdromOptionPtrOutput {
+	return o
+}
+
+func (o CdromOptionPtrOutput) ToCdromOptionPtrOutputWithContext(ctx context.Context) CdromOptionPtrOutput {
+	return o
+}
+
+func (o CdromOptionPtrOutput) Elem() CdromOptionOutput {
+	return o.ApplyT(func(v *CdromOption) CdromOption {
+		if v != nil {
+			return *v
+		}
+		var ret CdromOption
+		return ret
+	}).(CdromOptionOutput)
+}
+
+func (o CdromOptionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o CdromOptionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *CdromOption) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// CdromOptionInput is an input type that accepts values of the CdromOption enum
+// A concrete instance of `CdromOptionInput` can be one of the following:
+//
+//	CdromOptionUnknownCdromOption
+//	CdromOptionDefault
+//	CdromOptionEnabled
+//	CdromOptionDisabled
+type CdromOptionInput interface {
+	pulumi.Input
+
+	ToCdromOptionOutput() CdromOptionOutput
+	ToCdromOptionOutputWithContext(context.Context) CdromOptionOutput
+}
+
+var cdromOptionPtrType = reflect.TypeOf((**CdromOption)(nil)).Elem()
+
+type CdromOptionPtrInput interface {
+	pulumi.Input
+
+	ToCdromOptionPtrOutput() CdromOptionPtrOutput
+	ToCdromOptionPtrOutputWithContext(context.Context) CdromOptionPtrOutput
+}
+
+type cdromOptionPtr string
+
+func CdromOptionPtr(v string) CdromOptionPtrInput {
+	return (*cdromOptionPtr)(&v)
+}
+
+func (*cdromOptionPtr) ElementType() reflect.Type {
+	return cdromOptionPtrType
+}
+
+func (in *cdromOptionPtr) ToCdromOptionPtrOutput() CdromOptionPtrOutput {
+	return pulumi.ToOutput(in).(CdromOptionPtrOutput)
+}
+
+func (in *cdromOptionPtr) ToCdromOptionPtrOutputWithContext(ctx context.Context) CdromOptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(CdromOptionPtrOutput)
+}
+
 type ListServersQueryParamsOrderBy string
 
 const (
@@ -693,6 +863,99 @@ func (o ScalewayInstanceV2alpha1ServerArchitecturePtrOutput) ToStringPtrOutput()
 
 func (o ScalewayInstanceV2alpha1ServerArchitecturePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
 	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScalewayInstanceV2alpha1ServerArchitecture) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+type ScalewayInstanceV2alpha1ServerCdromOption string
+
+const (
+	ScalewayInstanceV2alpha1ServerCdromOptionUnknownCdromOption = ScalewayInstanceV2alpha1ServerCdromOption("unknown_cdrom_option")
+	ScalewayInstanceV2alpha1ServerCdromOptionDefault            = ScalewayInstanceV2alpha1ServerCdromOption("default")
+	ScalewayInstanceV2alpha1ServerCdromOptionEnabled            = ScalewayInstanceV2alpha1ServerCdromOption("enabled")
+	ScalewayInstanceV2alpha1ServerCdromOptionDisabled           = ScalewayInstanceV2alpha1ServerCdromOption("disabled")
+)
+
+type ScalewayInstanceV2alpha1ServerCdromOptionOutput struct{ *pulumi.OutputState }
+
+func (ScalewayInstanceV2alpha1ServerCdromOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ScalewayInstanceV2alpha1ServerCdromOption)(nil)).Elem()
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToScalewayInstanceV2alpha1ServerCdromOptionOutput() ScalewayInstanceV2alpha1ServerCdromOptionOutput {
+	return o
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToScalewayInstanceV2alpha1ServerCdromOptionOutputWithContext(ctx context.Context) ScalewayInstanceV2alpha1ServerCdromOptionOutput {
+	return o
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToScalewayInstanceV2alpha1ServerCdromOptionPtrOutput() ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput {
+	return o.ToScalewayInstanceV2alpha1ServerCdromOptionPtrOutputWithContext(context.Background())
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToScalewayInstanceV2alpha1ServerCdromOptionPtrOutputWithContext(ctx context.Context) ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ScalewayInstanceV2alpha1ServerCdromOption) *ScalewayInstanceV2alpha1ServerCdromOption {
+		return &v
+	}).(ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput)
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScalewayInstanceV2alpha1ServerCdromOption) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ScalewayInstanceV2alpha1ServerCdromOption) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput struct{ *pulumi.OutputState }
+
+func (ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ScalewayInstanceV2alpha1ServerCdromOption)(nil)).Elem()
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) ToScalewayInstanceV2alpha1ServerCdromOptionPtrOutput() ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput {
+	return o
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) ToScalewayInstanceV2alpha1ServerCdromOptionPtrOutputWithContext(ctx context.Context) ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput {
+	return o
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) Elem() ScalewayInstanceV2alpha1ServerCdromOptionOutput {
+	return o.ApplyT(func(v *ScalewayInstanceV2alpha1ServerCdromOption) ScalewayInstanceV2alpha1ServerCdromOption {
+		if v != nil {
+			return *v
+		}
+		var ret ScalewayInstanceV2alpha1ServerCdromOption
+		return ret
+	}).(ScalewayInstanceV2alpha1ServerCdromOptionOutput)
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ScalewayInstanceV2alpha1ServerCdromOption) *string {
 		if e == nil {
 			return nil
 		}
@@ -1552,6 +1815,8 @@ func (o StatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulum
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CdromOptionInput)(nil)).Elem(), CdromOption("unknown_cdrom_option"))
+	pulumi.RegisterInputType(reflect.TypeOf((*CdromOptionPtrInput)(nil)).Elem(), CdromOption("unknown_cdrom_option"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ListServersQueryParamsOrderByInput)(nil)).Elem(), ListServersQueryParamsOrderBy("created_at_desc"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ListServersQueryParamsOrderByPtrInput)(nil)).Elem(), ListServersQueryParamsOrderBy("created_at_desc"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ScalewayInstanceV2alpha1CreateServerRequestBookIPTypeInput)(nil)).Elem(), ScalewayInstanceV2alpha1CreateServerRequestBookIPType("unknown_ip_type"))
@@ -1560,6 +1825,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ScalewayInstanceV2alpha1CreateServerRequestServerVolumeVolumeTypePtrInput)(nil)).Elem(), ScalewayInstanceV2alpha1CreateServerRequestServerVolumeVolumeType("unknown_volume_type"))
 	pulumi.RegisterOutputType(ArchitectureOutput{})
 	pulumi.RegisterOutputType(ArchitecturePtrOutput{})
+	pulumi.RegisterOutputType(CdromOptionOutput{})
+	pulumi.RegisterOutputType(CdromOptionPtrOutput{})
 	pulumi.RegisterOutputType(ListServersQueryParamsOrderByOutput{})
 	pulumi.RegisterOutputType(ListServersQueryParamsOrderByPtrOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1CreateServerRequestBookIPTypeOutput{})
@@ -1568,6 +1835,8 @@ func init() {
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1CreateServerRequestServerVolumeVolumeTypePtrOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerArchitectureOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerArchitecturePtrOutput{})
+	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerCdromOptionOutput{})
+	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerCdromOptionPtrOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerFilesystemStatusOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerFilesystemStatusPtrOutput{})
 	pulumi.RegisterOutputType(ScalewayInstanceV2alpha1ServerIPStatusOutput{})

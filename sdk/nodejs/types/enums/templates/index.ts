@@ -2,6 +2,18 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const CdromOption = {
+    UnknownCdromOption: "unknown_cdrom_option",
+    Default: "default",
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+ */
+export type CdromOption = (typeof CdromOption)[keyof typeof CdromOption];
+
 export const ListTemplatesQueryParamsOrderBy = {
     CreatedAtDesc: "created_at_desc",
     CreatedAtAsc: "created_at_asc",
@@ -22,3 +34,15 @@ export const ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeTy
  * Type of the volume.
  */
 export type ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeType = (typeof ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeType)[keyof typeof ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeType];
+
+export const ScalewayInstanceV2alpha1TemplateCdromOption = {
+    UnknownCdromOption: "unknown_cdrom_option",
+    Default: "default",
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+ */
+export type ScalewayInstanceV2alpha1TemplateCdromOption = (typeof ScalewayInstanceV2alpha1TemplateCdromOption)[keyof typeof ScalewayInstanceV2alpha1TemplateCdromOption];

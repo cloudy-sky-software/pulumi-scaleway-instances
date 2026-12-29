@@ -18,7 +18,7 @@ func LookupTemplate(ctx *pulumi.Context, args *LookupTemplateArgs, opts ...pulum
 	if err != nil {
 		return nil, err
 	}
-	return &rv, nil
+	return rv.Defaults(), nil
 }
 
 type LookupTemplateArgs struct {
@@ -31,6 +31,8 @@ type LookupTemplateArgs struct {
 }
 
 type LookupTemplateResult struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption *ScalewayInstanceV2alpha1TemplateCdromOption `pulumi:"cdromOption"`
 	// Creation timestamp of the template. (RFC 3339 format)
 	CreatedAt *string `pulumi:"createdAt"`
 	// List of filesystem IDs associated with the template.
@@ -69,6 +71,18 @@ type LookupTemplateResult struct {
 	Zone *string `pulumi:"zone"`
 }
 
+// Defaults sets the appropriate defaults for LookupTemplateResult
+func (val *LookupTemplateResult) Defaults() *LookupTemplateResult {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.CdromOption == nil {
+		cdromOption_ := ScalewayInstanceV2alpha1TemplateCdromOption("unknown_cdrom_option")
+		tmp.CdromOption = &cdromOption_
+	}
+	return &tmp
+}
 func LookupTemplateOutput(ctx *pulumi.Context, args LookupTemplateOutputArgs, opts ...pulumi.InvokeOption) LookupTemplateResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
 	return ctx.InvokeOutput("scaleway-instances:templates:getTemplate", args, LookupTemplateResultOutput{}, options).(LookupTemplateResultOutput)
@@ -99,6 +113,11 @@ func (o LookupTemplateResultOutput) ToLookupTemplateResultOutput() LookupTemplat
 
 func (o LookupTemplateResultOutput) ToLookupTemplateResultOutputWithContext(ctx context.Context) LookupTemplateResultOutput {
 	return o
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+func (o LookupTemplateResultOutput) CdromOption() ScalewayInstanceV2alpha1TemplateCdromOptionPtrOutput {
+	return o.ApplyT(func(v LookupTemplateResult) *ScalewayInstanceV2alpha1TemplateCdromOption { return v.CdromOption }).(ScalewayInstanceV2alpha1TemplateCdromOptionPtrOutput)
 }
 
 // Creation timestamp of the template. (RFC 3339 format)

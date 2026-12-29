@@ -13,6 +13,18 @@ export const Architecture = {
  */
 export type Architecture = (typeof Architecture)[keyof typeof Architecture];
 
+export const CdromOption = {
+    UnknownCdromOption: "unknown_cdrom_option",
+    Default: "default",
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+ */
+export type CdromOption = (typeof CdromOption)[keyof typeof CdromOption];
+
 export const ListServersQueryParamsOrderBy = {
     CreatedAtDesc: "created_at_desc",
     CreatedAtAsc: "created_at_asc",
@@ -55,6 +67,18 @@ export const ScalewayInstanceV2alpha1ServerArchitecture = {
  * Architecture of the server.
  */
 export type ScalewayInstanceV2alpha1ServerArchitecture = (typeof ScalewayInstanceV2alpha1ServerArchitecture)[keyof typeof ScalewayInstanceV2alpha1ServerArchitecture];
+
+export const ScalewayInstanceV2alpha1ServerCdromOption = {
+    UnknownCdromOption: "unknown_cdrom_option",
+    Default: "default",
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+ */
+export type ScalewayInstanceV2alpha1ServerCdromOption = (typeof ScalewayInstanceV2alpha1ServerCdromOption)[keyof typeof ScalewayInstanceV2alpha1ServerCdromOption];
 
 export const ScalewayInstanceV2alpha1ServerFilesystemStatus = {
     UnknownStatus: "unknown_status",

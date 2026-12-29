@@ -8,10 +8,12 @@ from enum import Enum
 
 __all__ = [
     'Architecture',
+    'CdromOption',
     'ListServersQueryParamsOrderBy',
     'ScalewayInstanceV2alpha1CreateServerRequestBookIPType',
     'ScalewayInstanceV2alpha1CreateServerRequestServerVolumeVolumeType',
     'ScalewayInstanceV2alpha1ServerArchitecture',
+    'ScalewayInstanceV2alpha1ServerCdromOption',
     'ScalewayInstanceV2alpha1ServerFilesystemStatus',
     'ScalewayInstanceV2alpha1ServerIPStatus',
     'ScalewayInstanceV2alpha1ServerPrivateNetworkInterfaceStatus',
@@ -32,6 +34,17 @@ class Architecture(_builtins.str, Enum):
     UNKNOWN_ARCHITECTURE = "unknown_architecture"
     X8664 = "x86_64"
     AARCH64 = "aarch64"
+
+
+@pulumi.type_token("scaleway-instances:servers:CdromOption")
+class CdromOption(_builtins.str, Enum):
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    """
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"
 
 
 @pulumi.type_token("scaleway-instances:servers:ListServersQueryParamsOrderBy")
@@ -71,6 +84,17 @@ class ScalewayInstanceV2alpha1ServerArchitecture(_builtins.str, Enum):
     UNKNOWN_ARCHITECTURE = "unknown_architecture"
     X8664 = "x86_64"
     AARCH64 = "aarch64"
+
+
+@pulumi.type_token("scaleway-instances:servers:ScalewayInstanceV2alpha1ServerCdromOption")
+class ScalewayInstanceV2alpha1ServerCdromOption(_builtins.str, Enum):
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    """
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"
 
 
 @pulumi.type_token("scaleway-instances:servers:ScalewayInstanceV2alpha1ServerFilesystemStatus")

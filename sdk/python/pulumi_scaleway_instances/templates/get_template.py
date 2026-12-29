@@ -26,7 +26,10 @@ __all__ = [
 
 @pulumi.output_type
 class GetTemplateResult:
-    def __init__(__self__, created_at=None, filesystem_ids=None, id=None, name=None, placement_group_id=None, private_networks=None, project_id=None, public_ip_v4_count=None, public_ip_v6_count=None, security_group_id=None, server_tags=None, server_type=None, srn=None, tags=None, updated_at=None, volumes=None, windows_rdp_ssh_key_id=None, zone=None):
+    def __init__(__self__, cdrom_option=None, created_at=None, filesystem_ids=None, id=None, name=None, placement_group_id=None, private_networks=None, project_id=None, public_ip_v4_count=None, public_ip_v6_count=None, security_group_id=None, server_tags=None, server_type=None, srn=None, tags=None, updated_at=None, volumes=None, windows_rdp_ssh_key_id=None, zone=None):
+        if cdrom_option and not isinstance(cdrom_option, str):
+            raise TypeError("Expected argument 'cdrom_option' to be a str")
+        pulumi.set(__self__, "cdrom_option", cdrom_option)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -81,6 +84,14 @@ class GetTemplateResult:
         if zone and not isinstance(zone, str):
             raise TypeError("Expected argument 'zone' to be a str")
         pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> Optional['ScalewayInstanceV2alpha1TemplateCdromOption']:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        """
+        return pulumi.get(self, "cdrom_option")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -233,6 +244,7 @@ class AwaitableGetTemplateResult(GetTemplateResult):
         if False:
             yield self
         return GetTemplateResult(
+            cdrom_option=self.cdrom_option,
             created_at=self.created_at,
             filesystem_ids=self.filesystem_ids,
             id=self.id,
@@ -272,6 +284,7 @@ def get_template(query_params: Optional[Union['GetTemplateQueryParams', 'GetTemp
     __ret__ = pulumi.runtime.invoke('scaleway-instances:templates:getTemplate', __args__, opts=opts, typ=GetTemplateResult).value
 
     return AwaitableGetTemplateResult(
+        cdrom_option=pulumi.get(__ret__, 'cdrom_option'),
         created_at=pulumi.get(__ret__, 'created_at'),
         filesystem_ids=pulumi.get(__ret__, 'filesystem_ids'),
         id=pulumi.get(__ret__, 'id'),
@@ -308,6 +321,7 @@ def get_template_output(query_params: pulumi.Input[Optional[Union['GetTemplateQu
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('scaleway-instances:templates:getTemplate', __args__, opts=opts, typ=GetTemplateResult)
     return __ret__.apply(lambda __response__: GetTemplateResult(
+        cdrom_option=pulumi.get(__response__, 'cdrom_option'),
         created_at=pulumi.get(__response__, 'created_at'),
         filesystem_ids=pulumi.get(__response__, 'filesystem_ids'),
         id=pulumi.get(__response__, 'id'),

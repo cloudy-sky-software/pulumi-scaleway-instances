@@ -8,6 +8,7 @@ from enum import Enum
 
 __all__ = [
     'Architecture',
+    'CdromOption',
     'ScalewayInstanceV2alpha1ServerFilesystemStatus',
     'ScalewayInstanceV2alpha1ServerIPStatus',
     'ScalewayInstanceV2alpha1ServerPrivateNetworkInterfaceStatus',
@@ -25,6 +26,17 @@ class Architecture(_builtins.str, Enum):
     UNKNOWN_ARCHITECTURE = "unknown_architecture"
     X8664 = "x86_64"
     AARCH64 = "aarch64"
+
+
+@pulumi.type_token("scaleway-instances:attach-filesystem:CdromOption")
+class CdromOption(_builtins.str, Enum):
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+    """
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"
 
 
 @pulumi.type_token("scaleway-instances:attach-filesystem:ScalewayInstanceV2alpha1ServerFilesystemStatus")

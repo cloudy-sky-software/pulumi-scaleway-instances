@@ -7,9 +7,22 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'CdromOption',
     'ListTemplatesQueryParamsOrderBy',
     'ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeType',
+    'ScalewayInstanceV2alpha1TemplateCdromOption',
 ]
+
+
+@pulumi.type_token("scaleway-instances:templates:CdromOption")
+class CdromOption(_builtins.str, Enum):
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    """
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"
 
 
 @pulumi.type_token("scaleway-instances:templates:ListTemplatesQueryParamsOrderBy")
@@ -29,3 +42,14 @@ class ScalewayInstanceV2alpha1CreateTemplateRequestVolumeTemplateVolumeType(_bui
     LSSD = "l_ssd"
     SBS = "sbs"
     SCRATCH = "scratch"
+
+
+@pulumi.type_token("scaleway-instances:templates:ScalewayInstanceV2alpha1TemplateCdromOption")
+class ScalewayInstanceV2alpha1TemplateCdromOption(_builtins.str, Enum):
+    """
+    The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+    """
+    UNKNOWN_CDROM_OPTION = "unknown_cdrom_option"
+    DEFAULT = "default"
+    ENABLED = "enabled"
+    DISABLED = "disabled"

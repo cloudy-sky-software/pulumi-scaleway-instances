@@ -1289,6 +1289,9 @@ components:
           type:
             - string
             - "null"
+        cdrom_option:
+          $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+          description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
         created_at:
           description: Creation timestamp of the server. (RFC 3339 format)
           example: "2022-03-22T12:34:56.123456Z"
@@ -1398,6 +1401,7 @@ components:
         - zone
         - runtime_info
         - maintenance_info
+        - cdrom_option
     scaleway.instance.v2alpha1.Server.Architecture:
       default: unknown_architecture
       enum:
@@ -1410,6 +1414,19 @@ components:
           aarch64: AArch64 architecture
           unknown_architecture: Architecture is unknown
           x86_64: X86_64 architecture
+    scaleway.instance.v2alpha1.Server.CDROMOption:
+      default: unknown_cdrom_option
+      enum:
+        - unknown_cdrom_option
+        - default
+        - enabled
+        - disabled
+      type: string
+      x-enum-descriptions:
+        values:
+          default: The CD-ROM device will be attached to this server if it has no public IP at boot time or it is a Windows Instance
+          disabled: The CD-ROM device will never be attached to this server
+          enabled: The CD-ROM device will be always attached to this server
     scaleway.instance.v2alpha1.Server.Filesystem:
       properties:
         id:
@@ -1859,6 +1876,9 @@ components:
         - availability
     scaleway.instance.v2alpha1.Template:
       properties:
+        cdrom_option:
+          $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+          description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         created_at:
           description: Creation timestamp of the template. (RFC 3339 format)
           example: "2022-03-22T12:34:56.123456Z"
@@ -1959,6 +1979,7 @@ components:
         - created_at
         - updated_at
         - windows_rdp_ssh_key_id
+        - cdrom_option
         - zone
     scaleway.instance.v2alpha1.TemplateSummary:
       properties:
@@ -4204,6 +4225,9 @@ paths:
           application/json:
             schema:
               properties:
+                cdrom_option:
+                  $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+                  description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
                 dedicated_pool_id:
                   description: ID of the Dedicated Pool this server belongs to.
                   type:
@@ -4252,6 +4276,7 @@ paths:
                 - volumes
                 - windows_rdp_ssh_key_id
                 - public_network_interface
+                - cdrom_option
         required: true
       responses:
         "200":
@@ -4476,6 +4501,9 @@ paths:
                   type:
                     - string
                     - "null"
+                cdrom_option:
+                  $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+                  description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
                 dedicated_pool_id:
                   description: New Dedicated Pool ID.
                   type:
@@ -4531,6 +4559,7 @@ paths:
                 - windows_rdp_ssh_key_id
                 - protected
                 - public_network_interface
+                - cdrom_option
         required: true
       responses:
         "200":
@@ -6087,6 +6116,9 @@ paths:
           application/json:
             schema:
               properties:
+                cdrom_option:
+                  $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+                  description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
                 filesystem_ids:
                   description: List of filesystem IDs to associate with the template.
                   items:
@@ -6159,6 +6191,7 @@ paths:
                 - public_ip_v4_count
                 - public_ip_v6_count
                 - windows_rdp_ssh_key_id
+                - cdrom_option
         required: true
       responses:
         "200":
@@ -6336,6 +6369,9 @@ paths:
           application/json:
             schema:
               properties:
+                cdrom_option:
+                  $ref: '#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption'
+                  description: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
                 filesystem_ids:
                   description: New list of filesystem IDs for the template.
                   type:
@@ -6408,6 +6444,7 @@ paths:
                 - public_ip_v4_count
                 - public_ip_v6_count
                 - windows_rdp_ssh_key_id
+                - cdrom_option
         required: true
       responses:
         "200":

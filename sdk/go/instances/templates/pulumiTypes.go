@@ -625,6 +625,8 @@ type ScalewayInstanceV2alpha1ListTemplatesResponse struct {
 }
 
 type ScalewayInstanceV2alpha1Template struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption *ScalewayInstanceV2alpha1TemplateCdromOption `pulumi:"cdromOption"`
 	// Creation timestamp of the template. (RFC 3339 format)
 	CreatedAt *string `pulumi:"createdAt"`
 	// List of filesystem IDs associated with the template.
@@ -661,6 +663,19 @@ type ScalewayInstanceV2alpha1Template struct {
 	WindowsRdpSshKeyId *string `pulumi:"windowsRdpSshKeyId"`
 	// Zone in which the template is located.
 	Zone *string `pulumi:"zone"`
+}
+
+// Defaults sets the appropriate defaults for ScalewayInstanceV2alpha1Template
+func (val *ScalewayInstanceV2alpha1Template) Defaults() *ScalewayInstanceV2alpha1Template {
+	if val == nil {
+		return nil
+	}
+	tmp := *val
+	if tmp.CdromOption == nil {
+		cdromOption_ := ScalewayInstanceV2alpha1TemplateCdromOption("unknown_cdrom_option")
+		tmp.CdromOption = &cdromOption_
+	}
+	return &tmp
 }
 
 type ScalewayInstanceV2alpha1TemplateSummary struct {

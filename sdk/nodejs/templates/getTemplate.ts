@@ -33,6 +33,10 @@ export interface GetTemplateArgs {
 
 export interface GetTemplateResult {
     /**
+     * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+     */
+    readonly cdromOption?: enums.templates.ScalewayInstanceV2alpha1TemplateCdromOption;
+    /**
      * Creation timestamp of the template. (RFC 3339 format)
      */
     readonly createdAt?: string;

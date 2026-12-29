@@ -14,6 +14,8 @@ import (
 type Template struct {
 	pulumi.CustomResourceState
 
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption CdromOptionPtrOutput `pulumi:"cdromOption"`
 	// Creation timestamp of the template. (RFC 3339 format)
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
 	// List of filesystem IDs associated with the template.
@@ -59,6 +61,9 @@ func NewTemplate(ctx *pulumi.Context,
 		args = &TemplateArgs{}
 	}
 
+	if args.CdromOption == nil {
+		args.CdromOption = CdromOption("unknown_cdrom_option")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Template
 	err := ctx.RegisterResource("scaleway-instances:templates:Template", name, args, &resource, opts...)
@@ -98,6 +103,8 @@ func TemplateExists(ctx *pulumi.Context,
 }
 
 type templateArgs struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption *CdromOption `pulumi:"cdromOption"`
 	// List of filesystem IDs to associate with the template.
 	FilesystemIds []string `pulumi:"filesystemIds"`
 	// Name of the template.
@@ -132,6 +139,8 @@ type templateArgs struct {
 
 // The set of arguments for constructing a Template resource.
 type TemplateArgs struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption CdromOptionPtrInput
 	// List of filesystem IDs to associate with the template.
 	FilesystemIds pulumi.StringArrayInput
 	// Name of the template.
@@ -199,6 +208,11 @@ func (o TemplateOutput) ToTemplateOutput() TemplateOutput {
 
 func (o TemplateOutput) ToTemplateOutputWithContext(ctx context.Context) TemplateOutput {
 	return o
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+func (o TemplateOutput) CdromOption() CdromOptionPtrOutput {
+	return o.ApplyT(func(v *Template) CdromOptionPtrOutput { return v.CdromOption }).(CdromOptionPtrOutput)
 }
 
 // Creation timestamp of the template. (RFC 3339 format)
