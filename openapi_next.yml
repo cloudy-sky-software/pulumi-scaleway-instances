@@ -1595,6 +1595,11 @@ components:
             Maintenance information of this server, only available when
             there is a planned maintenance on this server.
           $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.MaintenanceInfo"
+        cdrom_option:
+          description:
+            The option to determine the presence of a CD-ROM device on
+            the server, exposing cloud-init or user data.
+          $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
       x-properties-order:
         - id
         - srn
@@ -1619,6 +1624,7 @@ components:
         - zone
         - runtime_info
         - maintenance_info
+        - cdrom_option
     scaleway.instance.v2alpha1.Server.Architecture:
       type: string
       enum:
@@ -1631,6 +1637,21 @@ components:
           x86_64: X86_64 architecture
           aarch64: AArch64 architecture
       default: unknown_architecture
+    scaleway.instance.v2alpha1.Server.CDROMOption:
+      type: string
+      enum:
+        - unknown_cdrom_option
+        - default
+        - enabled
+        - disabled
+      x-enum-descriptions:
+        values:
+          default:
+            The CD-ROM device will be attached to this server if it has no
+            public IP at boot time or it is a Windows Instance
+          enabled: The CD-ROM device will be always attached to this server
+          disabled: The CD-ROM device will never be attached to this server
+      default: unknown_cdrom_option
     scaleway.instance.v2alpha1.Server.Filesystem:
       type: object
       properties:
@@ -2171,6 +2192,12 @@ components:
           description:
             IAM ID of the SSH key used to encrypt the Windows `Administrator`
             password for RDP use.
+        cdrom_option:
+          description:
+            The option to determine the presence of a CD-ROM device on
+            the server, exposing cloud-init or user data. If omitted, the `default`
+            value is used.
+          $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
         zone:
           type: string
           description: Zone in which the template is located.
@@ -2192,6 +2219,7 @@ components:
         - created_at
         - updated_at
         - windows_rdp_ssh_key_id
+        - cdrom_option
         - zone
     scaleway.instance.v2alpha1.TemplateSummary:
       type: object
@@ -4372,6 +4400,12 @@ paths:
                 public_network_interface:
                   description: Public network interface configuration.
                   $ref: "#/components/schemas/scaleway.instance.v2alpha1.CreateServerRequest.PublicNetworkInterface"
+                cdrom_option:
+                  description:
+                    The option to determine the presence of a CD-ROM device
+                    on the server, exposing cloud-init or user data. If omitted, the
+                    `default` value is used.
+                  $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
               x-properties-order:
                 - project_id
                 - name
@@ -4382,6 +4416,7 @@ paths:
                 - volumes
                 - windows_rdp_ssh_key_id
                 - public_network_interface
+                - cdrom_option
       security:
         - scaleway: []
       x-codeSamples:
@@ -4553,6 +4588,11 @@ paths:
                 public_network_interface:
                   description: New public network interface configuration.
                   $ref: "#/components/schemas/scaleway.instance.v2alpha1.UpdateServerRequest.PublicNetworkInterface"
+                cdrom_option:
+                  description:
+                    The option to determine the presence of a CD-ROM device
+                    on the server, exposing cloud-init or user data.
+                  $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
               x-properties-order:
                 - name
                 - tags
@@ -4564,6 +4604,7 @@ paths:
                 - windows_rdp_ssh_key_id
                 - protected
                 - public_network_interface
+                - cdrom_option
       security:
         - scaleway: []
       x-codeSamples:
@@ -6289,6 +6330,12 @@ paths:
                   description:
                     IAM ID of the SSH key used to encrypt the Windows `Administrator`
                     password for RDP use.
+                cdrom_option:
+                  description:
+                    The option to determine the presence of a CD-ROM device
+                    on the server, exposing cloud-init or user data. If omitted, the
+                    `default` value is used.
+                  $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
               x-properties-order:
                 - project_id
                 - name
@@ -6303,6 +6350,7 @@ paths:
                 - public_ip_v4_count
                 - public_ip_v6_count
                 - windows_rdp_ssh_key_id
+                - cdrom_option
       security:
         - scaleway: []
       x-codeSamples:
@@ -6486,6 +6534,11 @@ paths:
                   description:
                     New IAM ID of the SSH key used to encrypt the Windows
                     `Administrator` password for RDP use.
+                cdrom_option:
+                  description:
+                    The option to determine the presence of a CD-ROM device
+                    on the server, exposing cloud-init or user data.
+                  $ref: "#/components/schemas/scaleway.instance.v2alpha1.Server.CDROMOption"
               x-properties-order:
                 - name
                 - tags
@@ -6499,6 +6552,7 @@ paths:
                 - public_ip_v4_count
                 - public_ip_v6_count
                 - windows_rdp_ssh_key_id
+                - cdrom_option
       security:
         - scaleway: []
       x-codeSamples:
