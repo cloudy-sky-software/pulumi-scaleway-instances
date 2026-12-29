@@ -13,6 +13,18 @@ export const Architecture = {
  */
 export type Architecture = (typeof Architecture)[keyof typeof Architecture];
 
+export const CdromOption = {
+    UnknownCdromOption: "unknown_cdrom_option",
+    Default: "default",
+    Enabled: "enabled",
+    Disabled: "disabled",
+} as const;
+
+/**
+ * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+ */
+export type CdromOption = (typeof CdromOption)[keyof typeof CdromOption];
+
 export const ScalewayInstanceV2alpha1ServerFilesystemStatus = {
     UnknownStatus: "unknown_status",
     Attaching: "attaching",

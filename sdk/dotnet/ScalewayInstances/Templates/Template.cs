@@ -14,6 +14,12 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
     public partial class Template : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        /// </summary>
+        [Output("cdromOption")]
+        public Output<CloudySkySoftware.Pulumi.ScalewayInstances.Templates.CdromOption?> CdromOption { get; private set; } = null!;
+
+        /// <summary>
         /// Creation timestamp of the template. (RFC 3339 format)
         /// </summary>
         [Output("createdAt")]
@@ -167,6 +173,12 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
 
     public sealed class TemplateArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        /// </summary>
+        [Input("cdromOption")]
+        public Input<CloudySkySoftware.Pulumi.ScalewayInstances.Templates.CdromOption>? CdromOption { get; set; }
+
         [Input("filesystemIds")]
         private InputList<string>? _filesystemIds;
 
@@ -289,6 +301,7 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
 
         public TemplateArgs()
         {
+            CdromOption = CloudySkySoftware.Pulumi.ScalewayInstances.Templates.CdromOption.UnknownCdromOption;
         }
         public static new TemplateArgs Empty => new TemplateArgs();
     }

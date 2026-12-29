@@ -26,13 +26,16 @@ __all__ = [
 
 @pulumi.output_type
 class ExecuteStopAndDeleteServerResult:
-    def __init__(__self__, architecture=None, boot_volume_id=None, created_at=None, dedicated_pool_id=None, delete_all_ips=None, delete_all_volumes=None, delete_ip_ids=None, delete_private_nic_ids=None, delete_volume_ids=None, filesystems=None, keep_all_private_nics=None, maintenance_info=None, name=None, placement_group_id=None, private_network_interfaces=None, project_id=None, public_network_interface=None, query_params=None, rescue_mode=None, runtime_info=None, server_type=None, srn=None, status=None, status_detail=None, tags=None, updated_at=None, volumes=None, windows_rdp_password=None, zone=None):
+    def __init__(__self__, architecture=None, boot_volume_id=None, cdrom_option=None, created_at=None, dedicated_pool_id=None, delete_all_ips=None, delete_all_volumes=None, delete_ip_ids=None, delete_private_nic_ids=None, delete_volume_ids=None, filesystems=None, keep_all_private_nics=None, maintenance_info=None, name=None, placement_group_id=None, private_network_interfaces=None, project_id=None, public_network_interface=None, query_params=None, rescue_mode=None, runtime_info=None, server_type=None, srn=None, status=None, status_detail=None, tags=None, updated_at=None, volumes=None, windows_rdp_password=None, zone=None):
         if architecture and not isinstance(architecture, str):
             raise TypeError("Expected argument 'architecture' to be a str")
         pulumi.set(__self__, "architecture", architecture)
         if boot_volume_id and not isinstance(boot_volume_id, str):
             raise TypeError("Expected argument 'boot_volume_id' to be a str")
         pulumi.set(__self__, "boot_volume_id", boot_volume_id)
+        if cdrom_option and not isinstance(cdrom_option, str):
+            raise TypeError("Expected argument 'cdrom_option' to be a str")
+        pulumi.set(__self__, "cdrom_option", cdrom_option)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -130,6 +133,14 @@ class ExecuteStopAndDeleteServerResult:
         ID of the boot volume.
         """
         return pulumi.get(self, "boot_volume_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> Optional['CdromOption']:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+        """
+        return pulumi.get(self, "cdrom_option")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -362,6 +373,7 @@ class AwaitableExecuteStopAndDeleteServerResult(ExecuteStopAndDeleteServerResult
         return ExecuteStopAndDeleteServerResult(
             architecture=self.architecture,
             boot_volume_id=self.boot_volume_id,
+            cdrom_option=self.cdrom_option,
             created_at=self.created_at,
             dedicated_pool_id=self.dedicated_pool_id,
             delete_all_ips=self.delete_all_ips,
@@ -436,6 +448,7 @@ def execute_stop_and_delete_server(delete_all_ips: Optional[_builtins.bool] = No
     return AwaitableExecuteStopAndDeleteServerResult(
         architecture=pulumi.get(__ret__, 'architecture'),
         boot_volume_id=pulumi.get(__ret__, 'boot_volume_id'),
+        cdrom_option=pulumi.get(__ret__, 'cdrom_option'),
         created_at=pulumi.get(__ret__, 'created_at'),
         dedicated_pool_id=pulumi.get(__ret__, 'dedicated_pool_id'),
         delete_all_ips=pulumi.get(__ret__, 'delete_all_ips'),
@@ -507,6 +520,7 @@ def execute_stop_and_delete_server_output(delete_all_ips: pulumi.Input[Optional[
     return __ret__.apply(lambda __response__: ExecuteStopAndDeleteServerResult(
         architecture=pulumi.get(__response__, 'architecture'),
         boot_volume_id=pulumi.get(__response__, 'boot_volume_id'),
+        cdrom_option=pulumi.get(__response__, 'cdrom_option'),
         created_at=pulumi.get(__response__, 'created_at'),
         dedicated_pool_id=pulumi.get(__response__, 'dedicated_pool_id'),
         delete_all_ips=pulumi.get(__response__, 'delete_all_ips'),

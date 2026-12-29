@@ -128,6 +128,28 @@
             },
             "type": "object"
         },
+        "scaleway-instances:attach-filesystem:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:attach-filesystem:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -469,6 +491,28 @@
                 }
             },
             "type": "object"
+        },
+        "scaleway-instances:attach-ip:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
         },
         "scaleway-instances:attach-ip:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
@@ -812,6 +856,28 @@
             },
             "type": "object"
         },
+        "scaleway-instances:attach-private-network-interface:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:attach-private-network-interface:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -1153,6 +1219,28 @@
                 }
             },
             "type": "object"
+        },
+        "scaleway-instances:attach-volume:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
         },
         "scaleway-instances:attach-volume:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
@@ -1893,6 +1981,28 @@
                 }
             ]
         },
+        "scaleway-instances:create-server:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:create-server:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -2479,6 +2589,28 @@
                 }
             ]
         },
+        "scaleway-instances:detach-filesystem:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:detach-filesystem:DetachServerFileSystemCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -2818,6 +2950,28 @@
                 {
                     "name": "Aarch64",
                     "value": "aarch64"
+                }
+            ]
+        },
+        "scaleway-instances:detach-ip:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
                 }
             ]
         },
@@ -3163,6 +3317,28 @@
                 }
             ]
         },
+        "scaleway-instances:detach-private-network-interface:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:detach-private-network-interface:DetachServerPrivateNetworkInterfaceCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -3505,6 +3681,28 @@
                 }
             ]
         },
+        "scaleway-instances:detach-volume:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:detach-volume:DetachServerVolumeCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -3844,6 +4042,28 @@
                 {
                     "name": "Aarch64",
                     "value": "aarch64"
+                }
+            ]
+        },
+        "scaleway-instances:pause:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
                 }
             ]
         },
@@ -4877,6 +5097,28 @@
                 {
                     "name": "Aarch64",
                     "value": "aarch64"
+                }
+            ]
+        },
+        "scaleway-instances:reboot:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
                 }
             ]
         },
@@ -6652,6 +6894,28 @@
                 }
             ]
         },
+        "scaleway-instances:servers:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:servers:GetServerQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -6944,6 +7208,11 @@
                     "type": "string",
                     "description": "ID of the boot volume."
                 },
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:servers:ScalewayInstanceV2alpha1ServerCdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+                    "default": "unknown_cdrom_option"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "Creation timestamp of the server. (RFC 3339 format)"
@@ -7059,6 +7328,28 @@
                 {
                     "name": "Aarch64",
                     "value": "aarch64"
+                }
+            ]
+        },
+        "scaleway-instances:servers:ScalewayInstanceV2alpha1ServerCdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
                 }
             ]
         },
@@ -7652,6 +7943,28 @@
                 }
             ]
         },
+        "scaleway-instances:set-default-ip:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:set-default-ip:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -7991,6 +8304,28 @@
                 {
                     "name": "Aarch64",
                     "value": "aarch64"
+                }
+            ]
+        },
+        "scaleway-instances:start:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
                 }
             ]
         },
@@ -8336,6 +8671,28 @@
                 }
             ]
         },
+        "scaleway-instances:stop-and-delete:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:stop-and-delete:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -8678,6 +9035,28 @@
                 }
             ]
         },
+        "scaleway-instances:stop:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:stop:ScalewayInstanceV2alpha1ServerFilesystem": {
             "properties": {
                 "id": {
@@ -9002,6 +9381,28 @@
             },
             "type": "object"
         },
+        "scaleway-instances:templates:CdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
+        },
         "scaleway-instances:templates:GetTemplateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -9202,6 +9603,11 @@
         },
         "scaleway-instances:templates:ScalewayInstanceV2alpha1Template": {
             "properties": {
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:templates:ScalewayInstanceV2alpha1TemplateCdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "default": "unknown_cdrom_option"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "Creation timestamp of the template. (RFC 3339 format)"
@@ -9291,6 +9697,28 @@
                 }
             },
             "type": "object"
+        },
+        "scaleway-instances:templates:ScalewayInstanceV2alpha1TemplateCdromOption": {
+            "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "UnknownCdromOption",
+                    "value": "unknown_cdrom_option"
+                },
+                {
+                    "name": "Default",
+                    "value": "default"
+                },
+                {
+                    "name": "Enabled",
+                    "value": "enabled"
+                },
+                {
+                    "name": "Disabled",
+                    "value": "disabled"
+                }
+            ]
         },
         "scaleway-instances:templates:ScalewayInstanceV2alpha1TemplateSummary": {
             "properties": {
@@ -10167,6 +10595,11 @@
                     "type": "string",
                     "description": "ID of the boot volume."
                 },
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:servers:CdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.",
+                    "default": "unknown_cdrom_option"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "Creation timestamp of the server. (RFC 3339 format)"
@@ -10271,6 +10704,11 @@
             },
             "type": "object",
             "inputProperties": {
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:servers:CdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "default": "unknown_cdrom_option"
+                },
                 "dedicatedPoolId": {
                     "type": "string",
                     "description": "ID of the Dedicated Pool this server belongs to."
@@ -10325,6 +10763,11 @@
         },
         "scaleway-instances:templates:Template": {
             "properties": {
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:templates:CdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "default": "unknown_cdrom_option"
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "Creation timestamp of the template. (RFC 3339 format)"
@@ -10415,6 +10858,11 @@
             },
             "type": "object",
             "inputProperties": {
+                "cdromOption": {
+                    "$ref": "#/types/scaleway-instances:templates:CdromOption",
+                    "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.",
+                    "default": "unknown_cdrom_option"
+                },
                 "filesystemIds": {
                     "type": "array",
                     "items": {
@@ -10600,6 +11048,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:attach-filesystem:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -10748,6 +11201,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:attach-ip:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -10895,6 +11353,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:attach-private-network-interface:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -11048,6 +11511,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:attach-volume:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -11290,6 +11758,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:create-server:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -11558,6 +12031,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:detach-filesystem:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -11697,6 +12175,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:detach-ip:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -11838,6 +12321,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:detach-private-network-interface:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -11978,6 +12466,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:detach-volume:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -12113,6 +12606,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:pause:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -12337,6 +12835,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:reboot:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -12631,6 +13134,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:set-default-ip:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -12766,6 +13274,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:start:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
@@ -12932,6 +13445,11 @@
                         "description": "ID of the boot volume.",
                         "type": "string"
                     },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:stop-and-delete:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
+                    },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",
                         "type": "string"
@@ -13096,6 +13614,11 @@
                     "bootVolumeId": {
                         "description": "ID of the boot volume.",
                         "type": "string"
+                    },
+                    "cdromOption": {
+                        "$ref": "#/types/scaleway-instances:stop:CdromOption",
+                        "default": "unknown_cdrom_option",
+                        "description": "The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data."
                     },
                     "createdAt": {
                         "description": "Creation timestamp of the server. (RFC 3339 format)",

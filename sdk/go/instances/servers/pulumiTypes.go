@@ -1231,6 +1231,8 @@ type ScalewayInstanceV2alpha1Server struct {
 	Architecture *ScalewayInstanceV2alpha1ServerArchitecture `pulumi:"architecture"`
 	// ID of the boot volume.
 	BootVolumeId *string `pulumi:"bootVolumeId"`
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+	CdromOption *ScalewayInstanceV2alpha1ServerCdromOption `pulumi:"cdromOption"`
 	// Creation timestamp of the server. (RFC 3339 format)
 	CreatedAt *string `pulumi:"createdAt"`
 	// ID of the Dedicated Pool the server belongs to.
@@ -1284,6 +1286,10 @@ func (val *ScalewayInstanceV2alpha1Server) Defaults() *ScalewayInstanceV2alpha1S
 	if tmp.Architecture == nil {
 		architecture_ := ScalewayInstanceV2alpha1ServerArchitecture("unknown_architecture")
 		tmp.Architecture = &architecture_
+	}
+	if tmp.CdromOption == nil {
+		cdromOption_ := ScalewayInstanceV2alpha1ServerCdromOption("unknown_cdrom_option")
+		tmp.CdromOption = &cdromOption_
 	}
 	tmp.PublicNetworkInterface = tmp.PublicNetworkInterface.Defaults()
 

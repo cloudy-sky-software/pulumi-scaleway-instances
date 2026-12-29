@@ -26,6 +26,12 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Servers
         public Output<string?> BootVolumeId { get; private set; } = null!;
 
         /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+        /// </summary>
+        [Output("cdromOption")]
+        public Output<CloudySkySoftware.Pulumi.ScalewayInstances.Servers.CdromOption?> CdromOption { get; private set; } = null!;
+
+        /// <summary>
         /// Creation timestamp of the server. (RFC 3339 format)
         /// </summary>
         [Output("createdAt")]
@@ -204,6 +210,12 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Servers
     public sealed class ServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        /// </summary>
+        [Input("cdromOption")]
+        public Input<CloudySkySoftware.Pulumi.ScalewayInstances.Servers.CdromOption>? CdromOption { get; set; }
+
+        /// <summary>
         /// ID of the Dedicated Pool this server belongs to.
         /// </summary>
         [Input("dedicatedPoolId")]
@@ -283,6 +295,7 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Servers
 
         public ServerArgs()
         {
+            CdromOption = CloudySkySoftware.Pulumi.ScalewayInstances.Servers.CdromOption.UnknownCdromOption;
         }
         public static new ServerArgs Empty => new ServerArgs();
     }

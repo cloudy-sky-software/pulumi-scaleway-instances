@@ -18,6 +18,8 @@ type Server struct {
 	Architecture ArchitecturePtrOutput `pulumi:"architecture"`
 	// ID of the boot volume.
 	BootVolumeId pulumi.StringPtrOutput `pulumi:"bootVolumeId"`
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+	CdromOption CdromOptionPtrOutput `pulumi:"cdromOption"`
 	// Creation timestamp of the server. (RFC 3339 format)
 	CreatedAt pulumi.StringPtrOutput `pulumi:"createdAt"`
 	// ID of the Dedicated Pool the server belongs to.
@@ -71,6 +73,9 @@ func NewServer(ctx *pulumi.Context,
 		args = &ServerArgs{}
 	}
 
+	if args.CdromOption == nil {
+		args.CdromOption = CdromOption("unknown_cdrom_option")
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Server
 	err := ctx.RegisterResource("scaleway-instances:servers:Server", name, args, &resource, opts...)
@@ -110,6 +115,8 @@ func ServerExists(ctx *pulumi.Context,
 }
 
 type serverArgs struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption *CdromOption `pulumi:"cdromOption"`
 	// ID of the Dedicated Pool this server belongs to.
 	DedicatedPoolId *string `pulumi:"dedicatedPoolId"`
 	// Name of the server.
@@ -136,6 +143,8 @@ type serverArgs struct {
 
 // The set of arguments for constructing a Server resource.
 type ServerArgs struct {
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+	CdromOption CdromOptionPtrInput
 	// ID of the Dedicated Pool this server belongs to.
 	DedicatedPoolId pulumi.StringPtrInput
 	// Name of the server.
@@ -205,6 +214,11 @@ func (o ServerOutput) Architecture() ArchitecturePtrOutput {
 // ID of the boot volume.
 func (o ServerOutput) BootVolumeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Server) pulumi.StringPtrOutput { return v.BootVolumeId }).(pulumi.StringPtrOutput)
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+func (o ServerOutput) CdromOption() CdromOptionPtrOutput {
+	return o.ApplyT(func(v *Server) CdromOptionPtrOutput { return v.CdromOption }).(CdromOptionPtrOutput)
 }
 
 // Creation timestamp of the server. (RFC 3339 format)

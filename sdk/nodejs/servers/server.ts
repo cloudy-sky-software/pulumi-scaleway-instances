@@ -53,6 +53,10 @@ export class Server extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly bootVolumeId: pulumi.Output<string | undefined>;
     /**
+     * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+     */
+    declare public readonly cdromOption: pulumi.Output<enums.servers.CdromOption | undefined>;
+    /**
      * Creation timestamp of the server. (RFC 3339 format)
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string | undefined>;
@@ -152,6 +156,7 @@ export class Server extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            resourceInputs["cdromOption"] = (args?.cdromOption) ?? "unknown_cdrom_option";
             resourceInputs["dedicatedPoolId"] = args?.dedicatedPoolId;
             resourceInputs["name"] = args?.name;
             resourceInputs["placementGroupId"] = args?.placementGroupId;
@@ -179,6 +184,7 @@ export class Server extends pulumi.CustomResource {
         } else {
             resourceInputs["architecture"] = undefined /*out*/;
             resourceInputs["bootVolumeId"] = undefined /*out*/;
+            resourceInputs["cdromOption"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["dedicatedPoolId"] = undefined /*out*/;
             resourceInputs["filesystems"] = undefined /*out*/;
@@ -211,6 +217,10 @@ export class Server extends pulumi.CustomResource {
  * The set of arguments for constructing a Server resource.
  */
 export interface ServerArgs {
+    /**
+     * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+     */
+    cdromOption?: pulumi.Input<enums.servers.CdromOption | undefined>;
     /**
      * ID of the Dedicated Pool this server belongs to.
      */

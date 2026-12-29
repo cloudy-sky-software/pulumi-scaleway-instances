@@ -22,6 +22,7 @@ __all__ = ['ServerArgs', 'Server']
 @pulumi.input_type
 class ServerArgs:
     def __init__(__self__, *,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  dedicated_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,6 +37,7 @@ class ServerArgs:
         """
         The set of arguments for constructing a Server resource.
 
+        :param pulumi.Input['CdromOption'] cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :param pulumi.Input[_builtins.str] dedicated_pool_id: ID of the Dedicated Pool this server belongs to.
         :param pulumi.Input[_builtins.str] name: Name of the server.
         :param pulumi.Input[_builtins.str] placement_group_id: ID of the placement group the server belongs to.
@@ -48,6 +50,10 @@ class ServerArgs:
         :param pulumi.Input[_builtins.str] windows_rdp_ssh_key_id: IAM ID of the SSH key used to encrypt the Windows `Administrator` password for RDP use.
         :param pulumi.Input[_builtins.str] zone: The zone you want to target
         """
+        if cdrom_option is None:
+            cdrom_option = 'unknown_cdrom_option'
+        if cdrom_option is not None:
+            pulumi.set(__self__, "cdrom_option", cdrom_option)
         if dedicated_pool_id is not None:
             pulumi.set(__self__, "dedicated_pool_id", dedicated_pool_id)
         if name is not None:
@@ -70,6 +76,18 @@ class ServerArgs:
             pulumi.set(__self__, "windows_rdp_ssh_key_id", windows_rdp_ssh_key_id)
         if zone is not None:
             pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> pulumi.Input[Optional['CdromOption']]:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        """
+        return pulumi.get(self, "cdrom_option")
+
+    @cdrom_option.setter
+    def cdrom_option(self, value: pulumi.Input[Optional['CdromOption']]):
+        pulumi.set(self, "cdrom_option", value)
 
     @_builtins.property
     @pulumi.getter(name="dedicatedPoolId")
@@ -210,6 +228,7 @@ class Server(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  dedicated_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -227,6 +246,7 @@ class Server(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input['CdromOption'] cdrom_option: The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
         :param pulumi.Input[_builtins.str] dedicated_pool_id: ID of the Dedicated Pool this server belongs to.
         :param pulumi.Input[_builtins.str] name: Name of the server.
         :param pulumi.Input[_builtins.str] placement_group_id: ID of the placement group the server belongs to.
@@ -263,6 +283,7 @@ class Server(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cdrom_option: pulumi.Input[Optional['CdromOption']] = None,
                  dedicated_pool_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  placement_group_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -283,6 +304,9 @@ class Server(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ServerArgs.__new__(ServerArgs)
 
+            if cdrom_option is None:
+                cdrom_option = 'unknown_cdrom_option'
+            __props__.__dict__["cdrom_option"] = cdrom_option
             __props__.__dict__["dedicated_pool_id"] = dedicated_pool_id
             __props__.__dict__["name"] = name
             __props__.__dict__["placement_group_id"] = placement_group_id
@@ -331,6 +355,7 @@ class Server(pulumi.CustomResource):
 
         __props__.__dict__["architecture"] = None
         __props__.__dict__["boot_volume_id"] = None
+        __props__.__dict__["cdrom_option"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["dedicated_pool_id"] = None
         __props__.__dict__["filesystems"] = None
@@ -376,6 +401,14 @@ class Server(pulumi.CustomResource):
         ID of the boot volume.
         """
         return pulumi.get(self, "boot_volume_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cdromOption")
+    def cdrom_option(self) -> pulumi.Output[Optional['CdromOption']]:
+        """
+        The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+        """
+        return pulumi.get(self, "cdrom_option")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")

@@ -80,6 +80,10 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
     public sealed class GetTemplateResult
     {
         /// <summary>
+        /// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.ScalewayInstances.Templates.ScalewayInstanceV2alpha1TemplateCdromOption? CdromOption;
+        /// <summary>
         /// Creation timestamp of the template. (RFC 3339 format)
         /// </summary>
         public readonly string? CreatedAt;
@@ -154,6 +158,8 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
 
         [OutputConstructor]
         private GetTemplateResult(
+            CloudySkySoftware.Pulumi.ScalewayInstances.Templates.ScalewayInstanceV2alpha1TemplateCdromOption? cdromOption,
+
             string? createdAt,
 
             ImmutableArray<string> filesystemIds,
@@ -190,6 +196,7 @@ namespace CloudySkySoftware.Pulumi.ScalewayInstances.Templates
 
             string? zone)
         {
+            CdromOption = cdromOption;
             CreatedAt = createdAt;
             FilesystemIds = filesystemIds;
             Id = id;

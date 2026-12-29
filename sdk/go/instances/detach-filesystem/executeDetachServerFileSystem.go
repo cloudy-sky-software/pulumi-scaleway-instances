@@ -37,6 +37,8 @@ type ExecuteDetachServerFileSystemResult struct {
 	Architecture *Architecture `pulumi:"architecture"`
 	// ID of the boot volume.
 	BootVolumeId *string `pulumi:"bootVolumeId"`
+	// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+	CdromOption *CdromOption `pulumi:"cdromOption"`
 	// Creation timestamp of the server. (RFC 3339 format)
 	CreatedAt *string `pulumi:"createdAt"`
 	// ID of the Dedicated Pool the server belongs to.
@@ -93,6 +95,10 @@ func (val *ExecuteDetachServerFileSystemResult) Defaults() *ExecuteDetachServerF
 		architecture_ := Architecture("unknown_architecture")
 		tmp.Architecture = &architecture_
 	}
+	if tmp.CdromOption == nil {
+		cdromOption_ := CdromOption("unknown_cdrom_option")
+		tmp.CdromOption = &cdromOption_
+	}
 	tmp.PublicNetworkInterface = tmp.PublicNetworkInterface.Defaults()
 
 	if tmp.Status == nil {
@@ -143,6 +149,11 @@ func (o ExecuteDetachServerFileSystemResultOutput) Architecture() ArchitecturePt
 // ID of the boot volume.
 func (o ExecuteDetachServerFileSystemResultOutput) BootVolumeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ExecuteDetachServerFileSystemResult) *string { return v.BootVolumeId }).(pulumi.StringPtrOutput)
+}
+
+// The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data.
+func (o ExecuteDetachServerFileSystemResultOutput) CdromOption() CdromOptionPtrOutput {
+	return o.ApplyT(func(v ExecuteDetachServerFileSystemResult) *CdromOption { return v.CdromOption }).(CdromOptionPtrOutput)
 }
 
 // Creation timestamp of the server. (RFC 3339 format)

@@ -45,6 +45,10 @@ export class Template extends pulumi.CustomResource {
     }
 
     /**
+     * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+     */
+    declare public readonly cdromOption: pulumi.Output<enums.templates.CdromOption | undefined>;
+    /**
      * Creation timestamp of the template. (RFC 3339 format)
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string | undefined>;
@@ -128,6 +132,7 @@ export class Template extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            resourceInputs["cdromOption"] = (args?.cdromOption) ?? "unknown_cdrom_option";
             resourceInputs["filesystemIds"] = args?.filesystemIds;
             resourceInputs["name"] = args?.name;
             resourceInputs["placementGroupId"] = args?.placementGroupId;
@@ -147,6 +152,7 @@ export class Template extends pulumi.CustomResource {
             resourceInputs["srn"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         } else {
+            resourceInputs["cdromOption"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["filesystemIds"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
@@ -175,6 +181,10 @@ export class Template extends pulumi.CustomResource {
  * The set of arguments for constructing a Template resource.
  */
 export interface TemplateArgs {
+    /**
+     * The option to determine the presence of a CD-ROM device on the server, exposing cloud-init or user data. If omitted, the `default` value is used.
+     */
+    cdromOption?: pulumi.Input<enums.templates.CdromOption | undefined>;
     /**
      * List of filesystem IDs to associate with the template.
      */
